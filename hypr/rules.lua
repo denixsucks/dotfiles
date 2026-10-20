@@ -1,0 +1,37 @@
+local floatTitles = {
+    "Discord Updater",
+    "Sign in to Steam",
+    "Steam Guard",
+    "Friends List",
+    "Picture-in-Picture",
+}
+for i, title in ipairs(floatTitles) do
+    hl.window_rule({ name = "float-title-" .. i, match = { title = ".*" .. title .. ".*" }, float = true, center = true })
+end
+
+hl.window_rule({
+    name  = "dropdown-term",
+    match = { class = "^scratchpad$" },
+    workspace = "special:term",
+    float = true,
+    size  = "monitor_w*0.9 monitor_h*0.4",
+    move  = "monitor_w*0.05 36",
+})
+hl.window_rule({
+    name  = "dropdown-music",
+    match = { class = "^scratchpad-music$" },
+    workspace = "special:music",
+    float = true,
+    size  = "monitor_w*0.6 monitor_h*0.5",
+    move  = "monitor_w*0.2 36",
+})
+
+hl.window_rule({ name = "steam-to-10",   match = { class = "^steam$" }, workspace = "10 silent" })
+hl.window_rule({ name = "ffxiv-min",     match = { class = "^ffxiv_dx11.exe$" }, min_size = "1032 600" })
+
+hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+    no_focus = true,
+})

@@ -1,0 +1,115 @@
+local mod = "SUPER"
+local d   = hl.dsp
+
+local function bind(keys, action, opts)
+    hl.bind(keys, action, opts)
+end
+
+local function has_window(class)
+    for _, w in ipairs(hl.get_windows()) do
+        if w.class == class then
+            return true
+        end
+    end
+    return false
+end
+
+local function dropdown(name, class, cmd)
+    return function()
+        if not has_window(class) then
+            hl.exec_cmd(cmd)
+        end
+        hl.dispatch(d.workspace.toggle_special(name))
+    end
+end
+
+local function confirm(question, cmd)
+    return d.exec_cmd("[ \"$(printf 'no\\nyes' | rofi -dmenu -p '" .. question .. "')\" = yes ] && " .. cmd)
+end
+
+local layouts = { "dwindle", "master", "scrolling" }
+local function cycle_layout(step)
+    return function()
+        local current = hl.get_config("general.layout")
+        local index = 1
+        for i, name in ipairs(layouts) do
+            if name == current then
+                index = i
+            end
+        end
+        local nextIndex = (index - 1 + step) % #layouts + 1
+        hl.config({ general = { layout = layouts[nextIndex] } })
+        hl.notification.create({ text = "layout: " .. layouts[nextIndex], timeout = 1200 })
+    end
+end
+
+bind(mod .. " + Return",          d.exec_cmd("kitty"))
+bind(mod .. " + W",               d.exec_cmd("firefox"))
+bind(mod .. " + SHIFT + W",       d.exec_cmd("chromium"))
+bind(mod .. " + D",               d.exec_cmd("dolphin"))
+bind(mod .. " + N",               d.exec_cmd("kitty --class rmpc -e rmpc"))
+bind(mod .. " + R",               d.exec_cmd('rofi -show combi -combi-modi "drun,run" -show-icons'))
+bind("ALT + space",               d.exec_cmd("vicinae toggle"))
+bind(mod .. " + A",               dropdown("term",  "scratchpad",       "kitty --class scratchpad"))
+bind(mod .. " + S",               dropdown("music", "scratchpad-music", "kitty --class scratchpad-music -e rmpc"))
+
+bind(mod .. " + Q",               d.window.close())
+bind(mod .. " + F",               d.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+bind(mod .. " + M",               d.window.fullscreen({ mode = "maximized",  action = "toggle" }))
+bind(mod .. " + CTRL + space",    d.window.float({ action = "toggle" }))
+bind(mod .. " + SHIFT + P",       d.window.pin({ action = "toggle" }))
+bind(mod .. " + C",               d.window.center())
+bind(mod .. " + U",               d.focus({ urgent_or_last = true }))
+bind(mod .. " + O",               d.window.move({ monitor = "+1" }))
+bind(mod .. " + SHIFT + O",       d.workspace.swap_monitors({ monitor1 = "DP-1", monitor2 = "HDMI-A-2" }))
+
+local dirs = { left = "left", right = "right", up = "up", down = "down", H = "left", L = "right" }
+for key, dir in pairs(dirs) do
+    bind(mod .. " + " .. key, d.focus({ direction = dir }))
+end
+for _, dir in ipairs({ "left", "right", "up", "down" }) do
+    bind(mod .. " + SHIFT + " .. dir, d.window.swap({ direction = dir }))
+end
+
+local step = 40
+bind(mod .. " + CTRL + right", d.window.resize({ x =  step, y = 0, relative = true }), { repeating = true })
+bind(mod .. " + CTRL + left",  d.window.resize({ x = -step, y = 0, relative = true }), { repeating = true })
+bind(mod .. " + CTRL + up",    d.window.resize({ x = 0, y = -step, relative = true }), { repeating = true })
+bind(mod .. " + CTRL + down",  d.window.resize({ x = 0, y =  step, relative = true }), { repeating = true })
+
+bind(mod .. " + space",           cycle_layout(1))
+bind(mod .. " + SHIFT + space",   cycle_layout(-1))
+bind(mod .. " + CTRL + T",        function() hl.config({ general = { layout = "dwindle" } }) end)
+bind(mod .. " + J",               d.layout("togglesplit"))
+
+bind(mod .. " + G",               d.group.toggle())
+bind(mod .. " + T",               d.group.next())
+bind(mod .. " + SHIFT + T",       d.group.prev())
+
+for i = 1, 10 do
+    local key = i % 10
+    bind(mod .. " + " .. key,             d.focus({ workspace = i }))
+    bind(mod .. " + SHIFT + " .. key,     d.window.move({ workspace = i, follow = false }))
+end
+bind(mod .. " + Tab",             d.focus({ workspace = "previous" }))
+bind(mod .. " + mouse_down",      d.focus({ workspace = "e+1" }))
+bind(mod .. " + mouse_up",        d.focus({ workspace = "e-1" }))
+
+bind(mod .. " + mouse:272", d.window.drag(),   { mouse = true })
+bind(mod .. " + mouse:273", d.window.resize(), { mouse = true })
+
+bind(mod .. " + X",                 d.exec_cmd("hyprlock"))
+bind(mod .. " + SHIFT + Q",         confirm("Log out?", "hyprctl dispatch 'hl.dsp.exit()'"))
+bind(mod .. " + SHIFT + X",         confirm("Shut down?", "systemctl poweroff"))
+bind(mod .. " + SHIFT + BackSpace", confirm("Reboot?", "systemctl reboot"))
+
+bind("Print",         d.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'))
+bind("SHIFT + Print", d.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'))
+
+bind("XF86AudioRaiseVolume", d.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+bind("XF86AudioLowerVolume", d.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+bind("XF86AudioMute",        d.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+bind("XF86AudioPlay",        d.exec_cmd("playerctl play-pause"),                           { locked = true })
+bind("XF86AudioPause",       d.exec_cmd("playerctl play-pause"),                           { locked = true })
+bind("XF86AudioNext",        d.exec_cmd("playerctl next"),                                 { locked = true })
+bind("XF86AudioPrev",        d.exec_cmd("playerctl previous"),                             { locked = true })
