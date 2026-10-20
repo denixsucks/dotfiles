@@ -35,3 +35,11 @@ hl.window_rule({
     match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
     no_focus = true,
 })
+
+hl.window_rule({
+    name  = "kde-settings-panels",
+    match = { class = "^(kcm_.*|kcmshell6|org.kde.kcmshell6|systemsettings|nm-connection-editor)$" },
+    float = true,
+    center = true,
+    size  = "900 640",
+})

@@ -5,7 +5,7 @@
     "spacing": 0,
     "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "temperature", "custom/gpu", "memory", "network", "hyprland/language", "tray"],
+    "modules-right": ["cpu", "temperature", "custom/gpu", "memory", "network", "network#wifi", "bluetooth", "pulseaudio", "hyprland/language", "tray"],
 
     "custom/logo": {
         "format": "",
@@ -51,6 +51,30 @@
         "format": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
         "format-disconnected": "offline",
         "tooltip-format": "{ifname} {ipaddr}"
+    },
+    "network#wifi": {
+        "interval": 5,
+        "format-wifi": "󰖩 {essid}",
+        "format-ethernet": "󰈀 wired",
+        "format-disconnected": "󰖪 off",
+        "tooltip-format-wifi": "{essid} {signalStrength}%  {ipaddr}",
+        "on-click": "kcmshell6 kcm_networkmanagement"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-off": " off",
+        "format-disabled": "",
+        "format-no-controller": "",
+        "format-connected": " {num_connections}",
+        "on-click": "kcmshell6 kcm_bluetooth"
+    },
+    "pulseaudio": {
+        "format": " {volume}%",
+        "format-muted": " muted",
+        "scroll-step": 5,
+        "on-click": "kcmshell6 kcm_pulseaudio",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
     },
     "hyprland/language": {
         "format": "{short}"

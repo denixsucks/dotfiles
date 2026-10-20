@@ -40,7 +40,7 @@ window#waybar {
     padding-left: 12px;
 }
 
-#cpu, #temperature, #custom-gpu, #memory, #network, #language, #tray {
+#cpu, #temperature, #custom-gpu, #memory, #network, #network.wifi, #bluetooth, #pulseaudio, #language, #tray {
     padding: 0 6px;
 }
 
@@ -48,7 +48,7 @@ window#waybar {
     padding-left: 0;
 }
 
-#cpu, #custom-gpu, #memory, #network {
+#cpu, #custom-gpu, #memory, #network, #bluetooth, #pulseaudio {
     border-left: 1px solid #3a3a3a;
 }
 
@@ -59,4 +59,12 @@ window#waybar {
 tooltip {
     background: #141416;
     border: 1px solid #e93a9a;
+}
+
+#pulseaudio.muted, #bluetooth.off, #network.disconnected {
+    color: #6f6f6f;
+}
+
+#network.wifi, #bluetooth, #pulseaudio {
+    color: #e93a9a;
 }
