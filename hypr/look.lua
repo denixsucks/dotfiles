@@ -41,3 +41,17 @@ for index, name in ipairs(screens) do
         hl.workspace_rule({ workspace = tostring(offset + i), monitor = name, default = (i == 1) })
     end
 end
+
+hl.curve("snap",   { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
+hl.curve("linear", { type = "bezier", points = { {0, 0},    {1, 1}    } })
+
+hl.animation({ leaf = "global",      enabled = true, speed = 3,   bezier = "snap" })
+hl.animation({ leaf = "windows",     enabled = true, speed = 2.5, bezier = "snap" })
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 2.5, bezier = "snap",   style = "popin 90%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1.5, bezier = "linear", style = "popin 90%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 2.5, bezier = "snap" })
+hl.animation({ leaf = "border",      enabled = true, speed = 3,   bezier = "snap" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 2,   bezier = "snap" })
+hl.animation({ leaf = "layers",      enabled = true, speed = 2,   bezier = "snap",   style = "fade" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 2,   bezier = "snap",   style = "slidefade 15%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2.5, bezier = "snap", style = "slidevert" })
