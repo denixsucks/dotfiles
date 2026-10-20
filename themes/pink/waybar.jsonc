@@ -1,10 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 34,
-    "margin-top": 6,
-    "margin-left": 10,
-    "margin-right": 10,
+    "height": 26,
     "spacing": 0,
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
@@ -22,12 +19,12 @@
         "separate-outputs": true
     },
     "clock": {
-        "format": "{:%H:%M  ·  %a %d %b}",
+        "format": "{:%a %d %b %H:%M}",
         "tooltip-format": "{calendar}"
     },
     "cpu": {
         "interval": 2,
-        "format": " {usage}%"
+        "format": "<span color=\"#e93a9a\">cpu</span> {usage}%"
     },
     "temperature": {
         "interval": 2,
@@ -38,12 +35,12 @@
     "custom/gpu": {
         "exec": "~/.config/waybar/gpu.sh",
         "return-type": "json",
-        "format": "󰢮 {}",
+        "format": "<span color=\"#e93a9a\">gpu</span> {}",
         "interval": 2
     },
     "memory": {
         "interval": 2,
-        "format": " {percentage}%"
+        "format": "<span color=\"#e93a9a\">ram</span> {percentage}%"
     },
     "network": {
         "interval": 2,
@@ -79,7 +76,7 @@
         "format": "{short}"
     },
     "tray": {
-        "icon-size": 18,
+        "icon-size": 16,
         "spacing": 8
     }
 }
