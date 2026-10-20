@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+THEMES="$REPO/themes"
+
+current() { basename "$(readlink -f "$THEMES/current")"; }
+
+if [[ $# -eq 0 ]]; then
+    echo "current: $(current)"
+    echo "available: $(find "$THEMES" -mindepth 1 -maxdepth 1 -type d -printf '%f ' )"
+    exit 0
+fi
+
+name="$1"
+[[ -d "$THEMES/$name" ]] || { echo "no theme '$name' in $THEMES" >&2; exit 1; }
+
+ln -sfn "$name" "$THEMES/current"
+
+hyprctl reload >/dev/null
+pkill -x waybar 2>/dev/null || true
+setsid waybar >/dev/null 2>&1 < /dev/null &
+makoctl reload 2>/dev/null || true
+pkill -x hyprpaper 2>/dev/null || true
+setsid hyprpaper >/dev/null 2>&1 < /dev/null &
+
+sleep 1
+notify-send -a theme "Theme: $name"
+echo "theme: $name"

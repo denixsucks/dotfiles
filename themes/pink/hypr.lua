@@ -14,7 +14,7 @@ hl.config({
         dim_inactive = true,
         dim_strength = 0.15,
         shadow       = { enabled = false },
-        blur         = { enabled = false },
+        blur         = { enabled = true, size = 8, passes = 3, noise = 0.015, vibrancy = 0.3, brightness = 1.05 },
     },
     group = {
         col = {
@@ -27,3 +27,5 @@ hl.config({
         },
     },
 })
+
+hl.layer_rule({ name = "glass-waybar", match = { namespace = "^waybar$" }, blur = true, ignore_alpha = 0.05 })

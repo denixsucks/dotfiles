@@ -1,17 +1,15 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 26,
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
     "spacing": 0,
-    "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "temperature", "custom/gpu", "memory", "network", "network#wifi", "bluetooth", "pulseaudio", "hyprland/language", "tray"],
 
-    "custom/logo": {
-        "format": "",
-        "tooltip": false,
-        "on-click": "rofi -show combi -combi-modi \"drun,run\" -show-icons"
-    },
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": { "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10", "11": "1", "12": "2", "13": "3", "14": "4", "15": "5", "16": "6", "17": "7", "18": "8", "19": "9", "20": "10" },
@@ -24,12 +22,12 @@
         "separate-outputs": true
     },
     "clock": {
-        "format": "{:%a %d %b %H:%M}",
+        "format": "{:%H:%M  ·  %a %d %b}",
         "tooltip-format": "{calendar}"
     },
     "cpu": {
         "interval": 2,
-        "format": "<span color=\"#e93a9a\">cpu</span> {usage}%"
+        "format": " {usage}%"
     },
     "temperature": {
         "interval": 2,
@@ -40,11 +38,12 @@
     "custom/gpu": {
         "exec": "~/.config/waybar/gpu.sh",
         "return-type": "json",
+        "format": "󰢮 {}",
         "interval": 2
     },
     "memory": {
         "interval": 2,
-        "format": "<span color=\"#e93a9a\">ram</span> {percentage}%"
+        "format": " {percentage}%"
     },
     "network": {
         "interval": 2,
@@ -80,7 +79,7 @@
         "format": "{short}"
     },
     "tray": {
-        "icon-size": 16,
+        "icon-size": 18,
         "spacing": 8
     }
 }

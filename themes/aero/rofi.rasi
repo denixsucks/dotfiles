@@ -1,0 +1,67 @@
+* {
+    font: "Selawik 14";
+    fg: #0b3556;
+    dim: #4d7896;
+    accent: #0e6fb3;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 760px;
+    border: 1px;
+    border-color: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    padding: 12px;
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(190, 232, 255, 0.72), rgba(150, 215, 250, 0.70));
+}
+
+inputbar {
+    children: [prompt, entry];
+    spacing: 10px;
+    padding: 6px 10px;
+    margin: 0 0 10px 0;
+    border: 1px;
+    border-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "";
+    cursor: text;
+}
+
+listview {
+    lines: 12;
+    scrollbar: false;
+    spacing: 2px;
+}
+
+element {
+    padding: 5px 8px;
+    spacing: 8px;
+    border-radius: 10px;
+}
+
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    text-color: #ffffff;
+    background-image: linear-gradient(to bottom, #8fe9ff, #2fb4f0, #1689d6);
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    text-color: inherit;
+}
