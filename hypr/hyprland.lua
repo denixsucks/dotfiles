@@ -9,6 +9,7 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 
 require("look")
+dofile(os.getenv("HOME") .. "/.config/hypr/theme/hypr.lua")
 require("binds")
 require("rules")
 require("autostart")

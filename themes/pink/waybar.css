@@ -1,0 +1,70 @@
+* {
+    font-family: "Terminess Nerd Font Propo";
+    font-size: 14px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: #141416;
+    color: #dfdfdf;
+}
+
+#custom-logo {
+    padding: 0 10px 0 8px;
+    color: #dfdfdf;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    color: #6f6f6f;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #e93a9a;
+    font-weight: bold;
+}
+
+#workspaces button.empty {
+    color: #3c3c3c;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #e93a9a;
+}
+
+#window {
+    padding-left: 12px;
+}
+
+#cpu, #temperature, #custom-gpu, #memory, #network, #network.wifi, #bluetooth, #pulseaudio, #language, #tray {
+    padding: 0 6px;
+}
+
+#temperature {
+    padding-left: 0;
+}
+
+#cpu, #custom-gpu, #memory, #network, #bluetooth, #pulseaudio {
+    border-left: 1px solid #3a3a3a;
+}
+
+#language {
+    color: #8b8b8b;
+}
+
+tooltip {
+    background: #141416;
+    border: 1px solid #e93a9a;
+}
+
+#pulseaudio.muted, #bluetooth.off, #network.disconnected {
+    color: #6f6f6f;
+}
+
+#network.wifi, #bluetooth, #pulseaudio {
+    color: #e93a9a;
+}

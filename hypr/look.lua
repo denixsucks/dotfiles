@@ -1,36 +1,11 @@
-local pink = "rgba(e93a9aff)"
-local grey = "rgba(464646ff)"
-
 hl.config({
     general = {
         gaps_in     = 3,
         gaps_out    = 6,
-        border_size = 2,
-        col = {
-            active_border   = pink,
-            inactive_border = grey,
-        },
         layout = "dwindle",
-    },
-    decoration = {
-        rounding      = 8,
-        dim_inactive  = true,
-        dim_strength  = 0.15,
-        shadow        = { enabled = false },
-        blur          = { enabled = false },
     },
     animations = { enabled = true },
     dwindle    = { preserve_split = true },
-    group = {
-        col = {
-            border_active   = pink,
-            border_inactive = grey,
-        },
-        groupbar = {
-            enabled     = true,
-            font_family = "Terminess Nerd Font Propo",
-        },
-    },
     cursor = {
         inactive_timeout  = 4,
         hide_on_key_press = true,
