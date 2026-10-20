@@ -6,7 +6,8 @@ Super+N                 rmpc
 Super+W / Super+Shift+W firefox / chromium
 Super+D                 dolphin
 Super+R                 rofi (apps + commands)
-Alt+Space               vicinae
+Alt+Space               rofi (apps only)
+Super+V                 clipboard history
 Print / Shift+Print     screenshot region / full (saved + copied)
 ── windows ──────────────────────────────────
 Super+←↓↑→ / Super+H,L  focus
