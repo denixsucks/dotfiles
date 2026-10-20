@@ -21,22 +21,22 @@ label {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-#workspaces button {
+#custom-tag1, #custom-tag2, #custom-tag3, #custom-tag4, #custom-tag5, #custom-tag6, #custom-tag7, #custom-tag8, #custom-tag9, #custom-tag10 {
     padding: 0 5px;
     color: #b5b5b5;
     background: transparent;
 }
 
-#workspaces button.active {
+#custom-tag1.active, #custom-tag2.active, #custom-tag3.active, #custom-tag4.active, #custom-tag5.active, #custom-tag6.active, #custom-tag7.active, #custom-tag8.active, #custom-tag9.active, #custom-tag10.active {
     color: #e93a9a;
     font-weight: bold;
 }
 
-#workspaces button.empty {
+#custom-tag1.empty, #custom-tag2.empty, #custom-tag3.empty, #custom-tag4.empty, #custom-tag5.empty, #custom-tag6.empty, #custom-tag7.empty, #custom-tag8.empty, #custom-tag9.empty, #custom-tag10.empty {
     color: #8a8a8a;
 }
 
-#workspaces button.urgent {
+#custom-tag1.urgent, #custom-tag2.urgent, #custom-tag3.urgent, #custom-tag4.urgent, #custom-tag5.urgent, #custom-tag6.urgent, #custom-tag7.urgent, #custom-tag8.urgent, #custom-tag9.urgent, #custom-tag10.urgent {
     color: #ffffff;
     background: #e93a9a;
 }
