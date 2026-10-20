@@ -11,7 +11,8 @@ Super+V                 clipboard history
 Print / Shift+Print     screenshot region / full (saved + copied)
 ── windows ──────────────────────────────────
 Super+←↓↑→ / Super+H,L  focus
-Super+Shift+←↓↑→        swap with neighbour
+Super+Shift+← / →       send window to left / right screen
+Super+Shift+↑↓          swap with neighbour
 Super+Ctrl+←↓↑→         resize
 Super+Q                 close
 Super+F                 fullscreen
@@ -31,10 +32,10 @@ Super+Space / +Shift    next / previous layout
 Super+Ctrl+T            back to dwindle
 Super+J                 flip split (dwindle)
 ── workspaces ───────────────────────────────
-Super+1…0               tag on this screen (again = back)
+Super+1…0               tag on both screens
 Super+Shift+1…0         send window to tag on this screen
 Super+Tab               previous workspace
-Super+scroll            next / previous tag on this screen
+Super+scroll            next / previous tag on both screens
 ── session ──────────────────────────────────
 Super+X                 lock
 Super+Shift+Q           log out (asks)

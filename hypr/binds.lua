@@ -69,9 +69,10 @@ local dirs = { left = "left", right = "right", up = "up", down = "down", H = "le
 for key, dir in pairs(dirs) do
     bind(mod .. " + " .. key, d.focus({ direction = dir }))
 end
-for _, dir in ipairs({ "left", "right", "up", "down" }) do
-    bind(mod .. " + SHIFT + " .. dir, d.window.swap({ direction = dir }))
-end
+bind(mod .. " + SHIFT + left",  d.window.move({ monitor = "DP-1" }))
+bind(mod .. " + SHIFT + right", d.window.move({ monitor = "HDMI-A-2" }))
+bind(mod .. " + SHIFT + up",    d.window.swap({ direction = "up" }))
+bind(mod .. " + SHIFT + down",  d.window.swap({ direction = "down" }))
 
 local step = 40
 bind(mod .. " + CTRL + right", d.window.resize({ x =  step, y = 0, relative = true }), { repeating = true })
@@ -88,30 +89,48 @@ bind(mod .. " + G",               d.group.toggle())
 bind(mod .. " + T",               d.group.next())
 bind(mod .. " + SHIFT + T",       d.group.prev())
 
+local offsets = { ["DP-1"] = 0, ["HDMI-A-2"] = 10 }
+
 local function screen_offset()
     local active = hl.get_active_monitor()
-    local monitors = hl.get_monitors()
-    table.sort(monitors, function(a, b) return a.x < b.x end)
-    for index, m in ipairs(monitors) do
-        if active and m.name == active.name then
-            return (index - 1) * 10
+    return active and offsets[active.name] or 0
+end
+
+local function current_tag()
+    local active = hl.get_active_monitor()
+    local ws = active and active.active_workspace
+    if not ws then
+        return 1
+    end
+    return (ws.id - 1) % 10 + 1
+end
+
+local function goto_tag(tag)
+    local active = hl.get_active_monitor()
+    for _, m in ipairs(hl.get_monitors()) do
+        local target = (offsets[m.name] or 0) + tag
+        if m.name ~= active.name and (not m.active_workspace or m.active_workspace.id ~= target) then
+            hl.dispatch(d.focus({ workspace = target }))
         end
     end
-    return 0
+    local target = screen_offset() + tag
+    if not active.active_workspace or active.active_workspace.id ~= target then
+        hl.dispatch(d.focus({ workspace = target }))
+    else
+        hl.dispatch(d.focus({ monitor = active.name }))
+    end
 end
 
 for i = 1, 10 do
     local key = i % 10
-    bind(mod .. " + " .. key, function()
-        hl.dispatch(d.focus({ workspace = screen_offset() + i }))
-    end)
+    bind(mod .. " + " .. key, function() goto_tag(i) end)
     bind(mod .. " + SHIFT + " .. key, function()
         hl.dispatch(d.window.move({ workspace = screen_offset() + i, follow = false }))
     end)
 end
 bind(mod .. " + Tab",             d.focus({ workspace = "previous" }))
-bind(mod .. " + mouse_down",      d.focus({ workspace = "m+1" }))
-bind(mod .. " + mouse_up",        d.focus({ workspace = "m-1" }))
+bind(mod .. " + mouse_down",      function() goto_tag(current_tag() % 10 + 1) end)
+bind(mod .. " + mouse_up",        function() goto_tag((current_tag() - 2) % 10 + 1) end)
 
 bind(mod .. " + mouse:272", d.window.drag(),   { mouse = true })
 bind(mod .. " + mouse:273", d.window.resize(), { mouse = true })
