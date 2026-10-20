@@ -113,7 +113,7 @@ local function goto_tag(tag)
             hl.dispatch(d.focus({ workspace = target }))
         end
     end
-    local target = screen_offset() + tag
+    local target = (offsets[active.name] or 0) + tag
     if not active.active_workspace or active.active_workspace.id ~= target then
         hl.dispatch(d.focus({ workspace = target }))
     else
