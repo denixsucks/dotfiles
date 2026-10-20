@@ -1,0 +1,43 @@
+── apps ─────────────────────────────────────
+Super+Return            kitty
+Super+A                 dropdown terminal
+Super+S                 dropdown rmpc (music)
+Super+N                 rmpc
+Super+W / Super+Shift+W firefox / chromium
+Super+D                 dolphin
+Super+R                 rofi (apps + commands)
+Alt+Space               vicinae
+Print / Shift+Print     screenshot region / full (saved + copied)
+── windows ──────────────────────────────────
+Super+←↓↑→ / Super+H,L  focus
+Super+Shift+←↓↑→        swap with neighbour
+Super+Ctrl+←↓↑→         resize
+Super+Q                 close
+Super+F                 fullscreen
+Super+M                 maximize
+Super+Ctrl+Space        float / tile
+Super+Shift+P           pin to all workspaces
+Super+C                 center (floating)
+Super+U                 urgent or last window
+Super+O                 send to other screen
+Super+Shift+O           swap the two screens
+Super+LMB / RMB drag    move / resize
+── groups ───────────────────────────────────
+Super+G                 group / ungroup
+Super+T / Super+Shift+T next / previous in group
+── layout ───────────────────────────────────
+Super+Space / +Shift    next / previous layout
+Super+Ctrl+T            back to dwindle
+Super+J                 flip split (dwindle)
+── workspaces ───────────────────────────────
+Super+1…0               go to (again = back)
+Super+Shift+1…0         send window
+Super+Tab               previous workspace
+Super+scroll            next / previous
+── session ──────────────────────────────────
+Super+X                 lock
+Super+Shift+Q           log out (asks)
+Super+Shift+X           shut down (asks)
+Super+Shift+BackSpace   reboot (asks)
+Alt+Shift               keyboard us / tr
+Super+F1                this help

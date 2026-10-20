@@ -50,6 +50,7 @@ bind(mod .. " + D",               d.exec_cmd("dolphin"))
 bind(mod .. " + N",               d.exec_cmd("kitty --class rmpc -e rmpc"))
 bind(mod .. " + R",               d.exec_cmd('rofi -show combi -combi-modi "drun,run" -show-icons'))
 bind("ALT + space",               d.exec_cmd("vicinae toggle"))
+bind(mod .. " + F1",              d.exec_cmd("rofi -dmenu -i -no-custom -p keys -l 20 < ~/.config/hypr/keyhelp.txt"))
 bind(mod .. " + A",               dropdown("term",  "scratchpad",       "kitty --class scratchpad"))
 bind(mod .. " + S",               dropdown("music", "scratchpad-music", "kitty --class scratchpad-music -e rmpc"))
 

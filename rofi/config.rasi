@@ -1,0 +1,74 @@
+@theme "/dev/null"
+
+configuration {
+    font: "Terminess Nerd Font Propo 14";
+    show-icons: true;
+    drun-display-format: "{name}";
+    display-combi: "run";
+    display-drun: "apps";
+    display-run: "cmd";
+}
+
+* {
+    bg: #141416;
+    bg-alt: #1e1e22;
+    fg: #dfdfdf;
+    dim: #8b8b8b;
+    accent: #e93a9a;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 760px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    spacing: 10px;
+    padding: 4px 6px 10px 6px;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "";
+    cursor: text;
+}
+
+listview {
+    lines: 12;
+    scrollbar: false;
+    spacing: 2px;
+}
+
+element {
+    padding: 4px 6px;
+    spacing: 8px;
+    border-radius: 4px;
+}
+
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+    background-color: @bg;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @bg-alt;
+    text-color: @accent;
+}
+
+element-icon {
+    size: 18px;
+}
+
+element-text {
+    text-color: inherit;
+}
