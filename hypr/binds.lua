@@ -87,14 +87,30 @@ bind(mod .. " + G",               d.group.toggle())
 bind(mod .. " + T",               d.group.next())
 bind(mod .. " + SHIFT + T",       d.group.prev())
 
+local function screen_offset()
+    local active = hl.get_active_monitor()
+    local monitors = hl.get_monitors()
+    table.sort(monitors, function(a, b) return a.x < b.x end)
+    for index, m in ipairs(monitors) do
+        if active and m.name == active.name then
+            return (index - 1) * 10
+        end
+    end
+    return 0
+end
+
 for i = 1, 10 do
     local key = i % 10
-    bind(mod .. " + " .. key,             d.focus({ workspace = i }))
-    bind(mod .. " + SHIFT + " .. key,     d.window.move({ workspace = i, follow = false }))
+    bind(mod .. " + " .. key, function()
+        hl.dispatch(d.focus({ workspace = screen_offset() + i }))
+    end)
+    bind(mod .. " + SHIFT + " .. key, function()
+        hl.dispatch(d.window.move({ workspace = screen_offset() + i, follow = false }))
+    end)
 end
 bind(mod .. " + Tab",             d.focus({ workspace = "previous" }))
-bind(mod .. " + mouse_down",      d.focus({ workspace = "e+1" }))
-bind(mod .. " + mouse_up",        d.focus({ workspace = "e-1" }))
+bind(mod .. " + mouse_down",      d.focus({ workspace = "m+1" }))
+bind(mod .. " + mouse_up",        d.focus({ workspace = "m-1" }))
 
 bind(mod .. " + mouse:272", d.window.drag(),   { mouse = true })
 bind(mod .. " + mouse:273", d.window.resize(), { mouse = true })

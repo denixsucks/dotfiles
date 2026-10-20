@@ -30,10 +30,10 @@ Super+Space / +Shift    next / previous layout
 Super+Ctrl+T            back to dwindle
 Super+J                 flip split (dwindle)
 ── workspaces ───────────────────────────────
-Super+1…0               go to (again = back)
-Super+Shift+1…0         send window
+Super+1…0               tag on this screen (again = back)
+Super+Shift+1…0         send window to tag on this screen
 Super+Tab               previous workspace
-Super+scroll            next / previous
+Super+scroll            next / previous tag on this screen
 ── session ──────────────────────────────────
 Super+X                 lock
 Super+Shift+Q           log out (asks)
