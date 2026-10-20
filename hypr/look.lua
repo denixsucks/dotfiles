@@ -9,7 +9,7 @@ hl.config({
     cursor = {
         inactive_timeout  = 4,
         hide_on_key_press = true,
-        no_warps          = false,
+        no_warps          = true,
     },
     binds = {
         workspace_back_and_forth = true,
