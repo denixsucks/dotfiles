@@ -4,6 +4,7 @@ hl.monitor({ output = "",         mode = "preferred",        position = "auto", 
 
 local terminal    = "kitty"
 local fileManager = "dolphin"
+local menu        = 'rofi -show combi -combi-modi "drun,run" -show-icons'
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -12,6 +13,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "kde")
 
 hl.on("hyprland.start", function ()
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+    hl.exec_cmd("systemctl --user start vicinae")
 end)
 
 hl.config({
@@ -48,7 +50,8 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + Return",          hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + D",               hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + R",               hl.dsp.exec_cmd("vicinae toggle"))
+hl.bind(mainMod .. " + R",               hl.dsp.exec_cmd(menu))
+hl.bind("ALT + space",                   hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind(mainMod .. " + Q",               hl.dsp.window.close())
 hl.bind(mainMod .. " + F",               hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + CTRL + space",    hl.dsp.window.float({ action = "toggle" }))
