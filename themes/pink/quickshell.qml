@@ -33,4 +33,7 @@ Singleton {
     readonly property color track: Qt.rgba(1, 1, 1, 0.14)
     readonly property color selected: Qt.rgba(233 / 255, 58 / 255, 154 / 255, 0.18)
     readonly property int panelRadius: 10
+
+    readonly property int frame: 10
+    readonly property int frameRadius: 16
 }

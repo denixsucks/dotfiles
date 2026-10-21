@@ -47,6 +47,8 @@ PanelWindow {
 
     Popout { id: popout; bar: bar }
 
+    Frame { screen: bar.screen }
+
     IpcHandler {
         target: "bar-" + bar.modelData.name
         function toggle(name: string): void {
@@ -63,7 +65,6 @@ PanelWindow {
             GradientStop { position: 1.0; color: Theme.glassBottom }
         }
         Rectangle { anchors { top: parent.top; left: parent.left; right: parent.right } height: 1; color: Theme.highlight }
-        Rectangle { anchors { bottom: parent.bottom; left: parent.left; right: parent.right } height: 1; color: Theme.edge }
     }
 
     Row {
