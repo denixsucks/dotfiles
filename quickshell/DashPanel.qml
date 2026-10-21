@@ -68,7 +68,7 @@ PanelBase {
 
     Process {
         id: walls
-        command: ["sh", "-c", "~/.local/bin/wallpaper; find ~/Pictures/Wallpapers -maxdepth 1 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) | sort"]
+        command: ["sh", "-c", "~/.local/bin/wallpaper; ~/.local/bin/wallpaper --list"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.trim().split("\n").filter(l => l !== "");

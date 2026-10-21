@@ -27,7 +27,43 @@ apply() {
         --transition-bezier .3,0,.2,1
 }
 
+list() {
+    python3 -I - "${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}" "${XDG_CACHE_HOME:-$HOME/.cache}/hypr/wallpapers.json" <<'PY'
+import json, os, sys
+import warnings
+from PIL import Image
+warnings.filterwarnings("ignore")
+Image.MAX_IMAGE_PIXELS = None
+folder, cache_path = sys.argv[1], sys.argv[2]
+try:
+    cache = json.load(open(cache_path))
+except Exception:
+    cache = {}
+fresh = {}
+for name in sorted(os.listdir(folder), key=str.lower):
+    if not name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+        continue
+    path = os.path.join(folder, name)
+    mtime = os.path.getmtime(path)
+    entry = cache.get(path)
+    if not entry or entry[0] != mtime:
+        try:
+            with Image.open(path) as im:
+                entry = [mtime, im.size[0], im.size[1]]
+        except Exception:
+            continue
+    fresh[path] = entry
+    if entry[1] >= 1920 and entry[2] >= 1080 and entry[1] >= entry[2]:
+        print(path)
+os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+json.dump(fresh, open(cache_path, "w"))
+PY
+}
+
 case "${1:-}" in
+    --list)
+        list
+        ;;
     "")
         current
         ;;
