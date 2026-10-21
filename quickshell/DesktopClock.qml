@@ -4,7 +4,6 @@ import Quickshell.Wayland
 
 PanelWindow {
     id: root
-    required property var screen
 
     anchors { top: true; left: true }
     margins { top: Theme.frame + 60; left: Theme.frame + 70 }
