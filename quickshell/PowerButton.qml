@@ -18,6 +18,11 @@ Rectangle {
 
     Label {
         anchors.centerIn: parent
+        width: root.width - 16
+        horizontalAlignment: Text.AlignHCenter
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: Theme.fontSize - 4
+        elide: Text.ElideRight
         text: root.armed ? "sure?" : root.icon + "  " + root.text
         color: root.armed ? "#ffffff" : Theme.fg
     }

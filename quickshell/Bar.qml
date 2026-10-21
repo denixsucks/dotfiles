@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Networking
 import Quickshell.Services.Pipewire
+import Quickshell.Services.SystemTray
 
 PanelWindow {
     id: bar
@@ -33,6 +34,16 @@ PanelWindow {
 
     function run(cmd) {
         Quickshell.execDetached(["sh", "-c", cmd]);
+    }
+
+    function openTrayMenu(menu, item) {
+        if (popout.current === "tray" && popout.panels.tray.menu === menu) {
+            popout.current = "";
+            return;
+        }
+        popout.panels.tray.menu = menu;
+        popout.panels.tray.stack = [];
+        popout.show("tray", item);
     }
 
     function closePopout() {
@@ -68,6 +79,11 @@ PanelWindow {
 
     IpcHandler {
         target: "bar-" + bar.modelData.name
+        function tray(index: int): void {
+            const item = SystemTray.items.values[index];
+            if (item && item.hasMenu)
+                bar.openTrayMenu(item.menu, trayRow);
+        }
         function dash(tab: string): void {
             popout.panels.dash.tab = tab;
             if (popout.current !== "dash")
@@ -128,6 +144,7 @@ PanelWindow {
         spacing: 2
 
         Tray {
+            id: trayRow
             window: bar
             anchors.verticalCenter: parent.verticalCenter
         }

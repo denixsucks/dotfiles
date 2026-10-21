@@ -38,13 +38,12 @@ Row {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                 onClicked: event => {
                     const item = entry.modelData;
-                    const pos = entry.mapToItem(root.window.contentItem, 0, entry.height);
                     if (event.button === Qt.LeftButton && !item.onlyMenu)
                         item.activate();
                     else if (event.button === Qt.MiddleButton)
                         item.secondaryActivate();
                     else if (item.hasMenu)
-                        item.display(root.window, pos.x, pos.y);
+                        root.window.openTrayMenu(item.menu, entry);
                 }
                 onWheel: wheel => entry.modelData.scroll(wheel.angleDelta.y, false)
             }

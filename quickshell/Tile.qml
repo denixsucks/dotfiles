@@ -29,7 +29,15 @@ Rectangle {
         }
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            Label { text: root.text; font.bold: true; color: root.checked ? Theme.onAccent : Theme.fg }
+            Label {
+                text: root.text
+                font.bold: true
+                color: root.checked ? Theme.onAccent : Theme.fg
+                width: root.width - 60
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: Theme.fontSize - 4
+                elide: Text.ElideRight
+            }
             Label {
                 visible: root.detail !== ""
                 text: root.detail
