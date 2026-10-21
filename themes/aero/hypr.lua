@@ -45,6 +45,6 @@ hl.config({
     },
 })
 
-for _, ns in ipairs({ "waybar", "rofi", "notifications" }) do
+for _, ns in ipairs({ "quickshell-bar", "rofi", "notifications" }) do
     hl.layer_rule({ name = "aero-glass-" .. ns, match = { namespace = "^" .. ns .. "$" }, blur = true, ignore_alpha = 0.05 })
 end

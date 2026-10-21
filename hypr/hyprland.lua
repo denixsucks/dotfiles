@@ -11,7 +11,6 @@ hl.env("QT_QPA_PLATFORMTHEME", "kde")
 require("look")
 dofile(os.getenv("HOME") .. "/.config/hypr/theme/hypr.lua")
 require("binds")
-require("tags")
 require("rules")
 require("autostart")
 

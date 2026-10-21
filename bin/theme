@@ -18,8 +18,8 @@ name="$1"
 ln -sfn "$name" "$THEMES/current"
 
 hyprctl reload >/dev/null
-pkill -x waybar 2>/dev/null || true
-setsid waybar >/dev/null 2>&1 < /dev/null &
+pkill -x quickshell 2>/dev/null || true
+setsid quickshell >/dev/null 2>&1 < /dev/null &
 makoctl reload 2>/dev/null || true
 pkill -x hyprpaper 2>/dev/null || true
 setsid hyprpaper >/dev/null 2>&1 < /dev/null &

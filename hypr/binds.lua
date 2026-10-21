@@ -122,7 +122,6 @@ local function goto_tag(tag)
 end
 
 goto_tag_global = goto_tag
-step_tag_global = function(step) goto_tag((current_tag() - 1 + step) % 10 + 1) end
 
 for i = 1, 10 do
     local key = i % 10

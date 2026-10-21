@@ -28,5 +28,5 @@ hl.config({
     },
 })
 
-hl.layer_rule({ name = "glass-waybar", match = { namespace = "^waybar$" }, blur = true, ignore_alpha = 0.05 })
 hl.layer_rule({ name = "glass-rofi", match = { namespace = "^rofi$" }, blur = true, ignore_alpha = 0.05 })
+hl.layer_rule({ name = "glass-quickshell", match = { namespace = "^quickshell-bar$" }, blur = true, ignore_alpha = 0.05 })
