@@ -18,16 +18,30 @@ PanelWindow {
 
     onCurrentChanged: if (current !== "") shown = current
 
-    function show(name, item) {
+    property bool snap: false
+
+    function place(name, item) {
         const p = item.mapToItem(null, item.width / 2, 0);
-        anchorX = p.x;
-        current = name;
+        if (!open && card.height < 1) {
+            snap = true;
+            anchorX = p.x;
+            current = name;
+            Qt.callLater(() => snap = false);
+        } else {
+            anchorX = p.x;
+            current = name;
+        }
+    }
+
+    function show(name, item) {
+        place(name, item);
     }
 
     function toggle(name, item) {
-        const p = item.mapToItem(null, item.width / 2, 0);
-        anchorX = p.x;
-        current = current === name ? "" : name;
+        if (current === name)
+            current = "";
+        else
+            place(name, item);
     }
 
     screen: bar.screen
@@ -53,8 +67,8 @@ PanelWindow {
         y: root.height - height
         width: root.targetW + root.corner * 2
         height: card.height
-        Behavior on x { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
-        Behavior on width { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
+        Behavior on x { enabled: !root.snap; NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
+        Behavior on width { enabled: !root.snap; NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
 
         Corner { x: 0; y: frame.height - root.corner; size: root.corner; opacity: Math.min(1, card.height / root.corner) }
         Corner { x: frame.width - root.corner; y: frame.height - root.corner; size: root.corner; mirrored: true; opacity: Math.min(1, card.height / root.corner) }

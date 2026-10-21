@@ -59,6 +59,7 @@ Item {
                     return root.occupied(number);
                 }
 
+                visible: used || active
                 implicitWidth: label.implicitWidth + 14
                 implicitHeight: Theme.height
 
