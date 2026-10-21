@@ -7,6 +7,7 @@
   "frame": 10,
   "frameRadius": 16,
   "wallpaper": "/home/denix/Pictures/Wallpapers/wallhaven-6k1z3x.jpg",
+  "nvim": "kanagawa-dragon",
   "colors": {
     "fg": [
       232,

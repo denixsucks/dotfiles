@@ -26,5 +26,9 @@ else
 fi
 hyprctl reload >/dev/null
 makoctl reload 2>/dev/null || true
+pkill -USR1 -x kitty 2>/dev/null || true
+for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/nvim.*.0; do
+    [[ -S "$sock" ]] && timeout 2 nvim --server "$sock" --remote-expr "luaeval(\"require'theme'.apply()\")" >/dev/null 2>&1 &
+done
 wait
 echo "theme: $name"

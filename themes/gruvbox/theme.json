@@ -7,6 +7,7 @@
   "frame": 10,
   "frameRadius": 16,
   "wallpaper": "/home/denix/Pictures/Wallpapers/wallhaven-m3m57k.jpg",
+  "nvim": "gruvbox",
   "colors": {
     "fg": [
       235,

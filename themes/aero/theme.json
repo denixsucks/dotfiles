@@ -7,6 +7,7 @@
   "frame": 10,
   "frameRadius": 20,
   "wallpaper": "/home/denix/Pictures/Wallpapers/Windows-7-Logon.png",
+  "nvim": "tokyonight-day",
   "colors": {
     "fg": [
       11,

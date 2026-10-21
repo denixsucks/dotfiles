@@ -1,0 +1,16 @@
+return {
+  { "folke/tokyonight.nvim", lazy = true, opts = { transparent = true } },
+  { "rose-pine/neovim", name = "rose-pine", lazy = true, opts = { styles = { transparency = true } } },
+  { "ellisonleao/gruvbox.nvim", lazy = true, opts = { transparent_mode = true } },
+  { "gbprod/nord.nvim", lazy = true, opts = { transparent = true } },
+  { "neanias/everforest-nvim", main = "everforest", lazy = true, opts = { transparent_background_level = 1 } },
+  { "nyoom-engineering/oxocarbon.nvim", lazy = true },
+  { "slugbyte/lackluster.nvim", lazy = true, opts = { tweak_background = { normal = "none" } } },
+  { "catppuccin/nvim", name = "catppuccin", lazy = true, opts = { transparent_background = true, term_colors = true } },
+  { "Mofiqul/dracula.nvim", lazy = true, opts = { transparent_bg = true } },
+  { "rebelot/kanagawa.nvim", lazy = true, opts = { transparent = true } },
+  { "olimorris/onedarkpro.nvim", lazy = true, opts = { options = { transparency = true } } },
+  { "datsfilipe/vesper.nvim", lazy = true, opts = { transparent = true } },
+  { "olivercederborg/poimandres.nvim", lazy = true, opts = { disable_background = true } },
+  { "maxmx03/fluoromachine.nvim", lazy = true, opts = { glow = false, theme = "retrowave", transparent = true } },
+}

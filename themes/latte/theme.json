@@ -7,6 +7,7 @@
   "frame": 10,
   "frameRadius": 16,
   "wallpaper": "/home/denix/Pictures/Wallpapers/blossoms2.jpg",
+  "nvim": "catppuccin-latte",
   "colors": {
     "fg": [
       76,
