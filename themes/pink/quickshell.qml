@@ -25,4 +25,12 @@ Singleton {
     readonly property color pill: Qt.rgba(233 / 255, 58 / 255, 154 / 255, 0.22)
     readonly property color pillBorder: Qt.rgba(233 / 255, 58 / 255, 154 / 255, 0.65)
     readonly property int radius: 5
+
+    readonly property color panelTop: Qt.rgba(1, 1, 1, 0.12)
+    readonly property color panel: Qt.rgba(20 / 255, 20 / 255, 22 / 255, 0.55)
+    readonly property color panelBottom: Qt.rgba(20 / 255, 20 / 255, 22 / 255, 0.68)
+    readonly property color panelEdge: Qt.rgba(233 / 255, 58 / 255, 154 / 255, 0.55)
+    readonly property color track: Qt.rgba(1, 1, 1, 0.14)
+    readonly property color selected: Qt.rgba(233 / 255, 58 / 255, 154 / 255, 0.18)
+    readonly property int panelRadius: 10
 }

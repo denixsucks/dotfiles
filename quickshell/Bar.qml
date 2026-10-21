@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Networking
@@ -38,7 +39,20 @@ PanelWindow {
         return "<font color=\"" + Theme.accent + "\">" + text + "</font>";
     }
 
+    function closePopout() {
+        popout.current = "";
+    }
+
     PwObjectTracker { objects: [bar.sink] }
+
+    Popout { id: popout; bar: bar }
+
+    IpcHandler {
+        target: "bar-" + bar.modelData.name
+        function toggle(name: string): void {
+            popout.toggle(name, name === "sound" ? soundModule : name === "wifi" ? wifiModule : center);
+        }
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -73,7 +87,7 @@ PanelWindow {
             SystemClock { id: clock; precision: SystemClock.Minutes }
             text: Qt.formatDateTime(clock.date, "ddd dd MMM HH:mm")
         }
-        onClicked: bar.run("kcmshell6 kcm_clock")
+        onClicked: popout.toggle("calendar", center)
     }
 
     Row {
@@ -98,12 +112,17 @@ PanelWindow {
             Label { text: bar.accent("↓") + Stats.speed(Stats.down) + " " + bar.accent("↑") + Stats.speed(Stats.up) }
         }
         Module {
+            id: wifiModule
             separator: true
-            visible: bar.wifi !== ""
-            Label { text: "<font color=\"" + Theme.accent + "\"> " + bar.wifi + "</font>" }
-            onClicked: bar.run("kcmshell6 kcm_networkmanagement")
+            Label {
+                text: bar.wifi !== "" ? " " + bar.wifi : " off"
+                textFormat: Text.PlainText
+                color: bar.wifi !== "" ? Theme.accent : Theme.faint
+            }
+            onClicked: popout.toggle("wifi", wifiModule)
         }
         Module {
+            id: soundModule
             separator: true
             readonly property bool muted: !bar.sink || !bar.sink.audio || bar.sink.audio.muted
             readonly property int volume: bar.sink && bar.sink.audio ? Math.round(bar.sink.audio.volume * 100) : 0
@@ -115,7 +134,7 @@ PanelWindow {
                 if (event.button === Qt.RightButton)
                     bar.run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle");
                 else
-                    bar.run("kcmshell6 kcm_pulseaudio");
+                    popout.toggle("sound", soundModule);
             }
             onScrolled: wheel => bar.run(wheel.angleDelta.y > 0 ? "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+" : "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
         }
