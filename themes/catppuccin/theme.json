@@ -1,0 +1,96 @@
+{
+  "font": "Ubuntu Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/scenery.jpg",
+  "colors": {
+    "fg": [
+      205,
+      214,
+      244,
+      1
+    ],
+    "dim": [
+      186,
+      194,
+      222,
+      1
+    ],
+    "faint": [
+      108,
+      112,
+      134,
+      1
+    ],
+    "accent": [
+      203,
+      166,
+      247,
+      1
+    ],
+    "onAccent": [
+      30,
+      30,
+      46,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      30,
+      30,
+      46,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      203,
+      166,
+      247,
+      0.22
+    ],
+    "pillBorder": [
+      203,
+      166,
+      247,
+      0.65
+    ],
+    "selected": [
+      203,
+      166,
+      247,
+      0.18
+    ]
+  }
+}

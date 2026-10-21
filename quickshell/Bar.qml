@@ -87,7 +87,15 @@ PanelWindow {
 
         Module {
             id: dashButton
-            Label { text: ""; color: Theme.accent; font.pixelSize: Theme.fontSize + 3 }
+            Label {
+                text: "󰄛"
+                color: Theme.accent
+                font.pixelSize: Theme.fontSize + 5
+                y: dashButton.hovered ? -2 : 0
+                rotation: dashButton.hovered ? -10 : 0
+                Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
+                Behavior on rotation { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
+            }
             onClicked: popout.toggle("dash", dashButton)
         }
 

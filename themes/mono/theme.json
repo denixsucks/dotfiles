@@ -1,0 +1,96 @@
+{
+  "font": "BigBlueTermPlus Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/rxUSXvaRrmQ.jpg",
+  "colors": {
+    "fg": [
+      240,
+      240,
+      240,
+      1
+    ],
+    "dim": [
+      189,
+      189,
+      189,
+      1
+    ],
+    "faint": [
+      107,
+      107,
+      107,
+      1
+    ],
+    "accent": [
+      255,
+      255,
+      255,
+      1
+    ],
+    "onAccent": [
+      10,
+      10,
+      10,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      10,
+      10,
+      10,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "pillBorder": [
+      255,
+      255,
+      255,
+      0.65
+    ],
+    "selected": [
+      255,
+      255,
+      255,
+      0.18
+    ]
+  }
+}

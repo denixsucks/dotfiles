@@ -254,7 +254,7 @@ PanelBase {
 
         Grid {
             visible: root.tab === "themes"
-            columns: 3
+            columns: 4
             spacing: 10
             Repeater {
                 model: root.tab === "themes" ? root.themes : []
@@ -262,8 +262,8 @@ PanelBase {
                     id: card
                     required property var modelData
                     readonly property bool current: modelData.name === root.currentTheme
-                    width: 173
-                    height: 132
+                    width: 127
+                    height: 112
                     radius: 14
                     color: cardArea.containsMouse ? Theme.hover : Theme.track
                     border.width: current ? 2 : 0
@@ -272,21 +272,21 @@ PanelBase {
                     ClipImage {
                         x: 8; y: 8
                         width: parent.width - 16
-                        height: 86
-                        radius: 10
+                        height: 66
+                        radius: 9
                         source: "file://" + card.modelData.wallpaper
                     }
                     Row {
-                        x: 12
+                        x: 10
                         anchors.bottom: parent.bottom
-                        anchors.bottomMargin: 11
-                        spacing: 8
-                        Rectangle { width: 14; height: 14; radius: 7; color: card.modelData.accent; anchors.verticalCenter: parent.verticalCenter }
-                        Label { text: card.modelData.name; font.bold: true; font.family: card.modelData.font }
+                        anchors.bottomMargin: 10
+                        spacing: 6
+                        Rectangle { width: 12; height: 12; radius: 6; color: card.modelData.accent; anchors.verticalCenter: parent.verticalCenter }
+                        Label { text: card.modelData.name; font.bold: true; font.family: card.modelData.font; font.pixelSize: Theme.fontSize - 1; width: 84; elide: Text.ElideRight }
                     }
                     Label {
                         visible: card.current
-                        anchors { right: parent.right; bottom: parent.bottom; margins: 11 }
+                        anchors { right: parent.right; bottom: parent.bottom; margins: 10 }
                         text: ""
                         color: Theme.accent
                     }

@@ -1,0 +1,96 @@
+{
+  "font": "Terminess Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/purplesky.png",
+  "colors": {
+    "fg": [
+      248,
+      248,
+      242,
+      1
+    ],
+    "dim": [
+      214,
+      214,
+      208,
+      1
+    ],
+    "faint": [
+      98,
+      114,
+      164,
+      1
+    ],
+    "accent": [
+      189,
+      147,
+      249,
+      1
+    ],
+    "onAccent": [
+      40,
+      42,
+      54,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      40,
+      42,
+      54,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      189,
+      147,
+      249,
+      0.22
+    ],
+    "pillBorder": [
+      189,
+      147,
+      249,
+      0.65
+    ],
+    "selected": [
+      189,
+      147,
+      249,
+      0.18
+    ]
+  }
+}
