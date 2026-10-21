@@ -11,11 +11,18 @@ PanelWindow {
     property real anchorX: 0
     readonly property bool open: current !== ""
     readonly property int corner: 14
-    readonly property Item panel: shown === "sound" ? sound : shown === "wifi" ? wifi : calendar
+    readonly property var panels: ({ sound: sound, wifi: wifi, calendar: calendar, media: media, perf: perf, osd: osd })
+    readonly property Item panel: panels[shown] || calendar
     readonly property real targetW: panel.implicitWidth + 36
     readonly property real targetH: open ? panel.implicitHeight + 30 : 0
 
     onCurrentChanged: if (current !== "") shown = current
+
+    function show(name, item) {
+        const p = item.mapToItem(null, item.width / 2, 0);
+        anchorX = p.x;
+        current = name;
+    }
 
     function toggle(name, item) {
         const p = item.mapToItem(null, item.width / 2, 0);
@@ -36,7 +43,7 @@ PanelWindow {
 
     HyprlandFocusGrab {
         windows: [root, root.bar]
-        active: root.open
+        active: root.open && root.current !== "osd"
         onCleared: root.current = ""
     }
 
@@ -78,6 +85,9 @@ PanelWindow {
                 SoundPanel { id: sound; active: root.open && root.shown === "sound"; bar: root.bar }
                 WifiPanel { id: wifi; active: root.open && root.shown === "wifi"; bar: root.bar }
                 CalendarPanel { id: calendar; active: root.open && root.shown === "calendar" }
+                MediaPanel { id: media; active: root.open && root.shown === "media"; bar: root.bar }
+                PerfPanel { id: perf; active: root.open && root.shown === "perf"; bar: root.bar }
+                OsdPanel { id: osd; active: root.open && root.shown === "osd" }
             }
         }
     }

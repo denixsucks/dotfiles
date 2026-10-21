@@ -43,6 +43,38 @@ local function cycle_layout(step)
     end
 end
 
+local maximized = {}
+local function maximize()
+    local w = hl.get_active_window()
+    if not w then
+        return
+    end
+    local saved = maximized[w.address]
+    if saved then
+        maximized[w.address] = nil
+        if saved.floating then
+            hl.dispatch(d.window.resize({ x = saved.w, y = saved.h }))
+            hl.dispatch(d.window.move({ x = saved.x, y = saved.y }))
+        else
+            hl.dispatch(d.window.float({ action = "disable" }))
+        end
+        return
+    end
+    local m = w.monitor
+    if not m then
+        return
+    end
+    local gap = hl.get_config("general.gaps_out")
+    gap = type(gap) == "table" and (gap.top or 0) or tonumber(gap) or 0
+    local r = m.reserved
+    maximized[w.address] = { floating = w.floating, x = w.at.x, y = w.at.y, w = w.size.x, h = w.size.y }
+    if not w.floating then
+        hl.dispatch(d.window.float({ action = "enable" }))
+    end
+    hl.dispatch(d.window.resize({ x = m.size.width - r.left - r.right - gap * 2, y = m.size.height - r.top - r.bottom - gap * 2 }))
+    hl.dispatch(d.window.move({ x = m.position.x + r.left + gap, y = m.position.y + r.top + gap }))
+end
+
 bind(mod .. " + Return",          d.exec_cmd("kitty"))
 bind(mod .. " + W",               d.exec_cmd("firefox"))
 bind(mod .. " + SHIFT + W",       d.exec_cmd("chromium"))
@@ -57,7 +89,8 @@ bind(mod .. " + S",               dropdown("music", "scratchpad-music", "kitty -
 
 bind(mod .. " + Q",               d.window.close())
 bind(mod .. " + F",               d.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-bind(mod .. " + M",               d.window.fullscreen({ mode = "maximized",  action = "toggle" }))
+maximize_global = maximize
+bind(mod .. " + M",               maximize)
 bind(mod .. " + CTRL + space",    d.window.float({ action = "toggle" }))
 bind(mod .. " + SHIFT + P",       d.window.pin({ action = "toggle" }))
 bind(mod .. " + C",               d.window.center())

@@ -16,7 +16,7 @@ Super+Shift+↑↓          swap with neighbour
 Super+Ctrl+←↓↑→         resize
 Super+Q                 close
 Super+F                 fullscreen
-Super+M                 maximize
+Super+M                 maximize inside the frame (again = back)
 Super+Ctrl+Space        float / tile
 Super+Shift+P           pin to all workspaces
 Super+C                 center (floating)

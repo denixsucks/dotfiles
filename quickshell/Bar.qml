@@ -47,12 +47,34 @@ PanelWindow {
 
     Popout { id: popout; bar: bar }
 
+    DesktopClock { screen: bar.screen }
+
+    property bool audioReady: false
+    Timer { interval: 2000; running: true; onTriggered: bar.audioReady = true }
+    Timer { id: osdTimer; interval: 1500; onTriggered: if (popout.current === "osd") popout.current = "" }
+
+    function volumeOsd() {
+        if (!audioReady || !monitor || !monitor.focused)
+            return;
+        if (popout.current !== "" && popout.current !== "osd")
+            return;
+        popout.show("osd", center);
+        osdTimer.restart();
+    }
+
+    Connections {
+        target: bar.sink ? bar.sink.audio : null
+        function onVolumeChanged() { bar.volumeOsd(); }
+        function onMutedChanged() { bar.volumeOsd(); }
+    }
+
     Frame { screen: bar.screen }
 
     IpcHandler {
         target: "bar-" + bar.modelData.name
         function toggle(name: string): void {
-            popout.toggle(name, name === "sound" ? soundModule : name === "wifi" ? wifiModule : center);
+            const items = { sound: soundModule, wifi: wifiModule, media: mediaPill, perf: cpuModule };
+            popout.toggle(name, items[name] || center);
         }
     }
 
@@ -66,7 +88,7 @@ PanelWindow {
 
         Title {
             monitor: bar.monitor
-            width: Math.min(implicitWidth, center.x - left.x - 160)
+            width: Math.max(0, Math.min(implicitWidth, (mediaPill.visible ? mediaPill.x : center.x) - left.x - x - 24))
             height: Theme.height
         }
     }
@@ -81,22 +103,35 @@ PanelWindow {
         onClicked: popout.toggle("calendar", center)
     }
 
+    MediaPill {
+        id: mediaPill
+        anchors { right: center.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
+        onClicked: event => {
+            if (event.button === Qt.MiddleButton && Media.player)
+                Media.player.togglePlaying();
+            else
+                popout.toggle("media", mediaPill);
+        }
+        onScrolled: wheel => { if (Media.player) wheel.angleDelta.y > 0 ? Media.player.previous() : Media.player.next(); }
+    }
+
     Row {
         anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
 
         Module {
+            id: cpuModule
             Label { text: bar.accent("cpu") + " " + Stats.cpu + "% " + Stats.cputemp + "°" }
-            onClicked: bar.run("kitty -e btop")
+            onClicked: popout.toggle("perf", cpuModule)
         }
         Module {
             separator: true
             Label { text: bar.accent("gpu") + " " + Stats.gpu + "% " + Stats.gputemp + "°" }
-            onClicked: bar.run("kitty -e btop")
+            onClicked: popout.toggle("perf", cpuModule)
         }
         Module {
             separator: true
             Label { text: bar.accent("ram") + " " + Stats.ram + "%" }
-            onClicked: bar.run("kitty -e btop")
+            onClicked: popout.toggle("perf", cpuModule)
         }
         Module {
             separator: true
