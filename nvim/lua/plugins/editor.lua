@@ -7,7 +7,12 @@ return {
     lazy = false,
     build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter").install(parsers)
+      local ts = require("nvim-treesitter")
+      local installed = ts.get_installed()
+      local missing = vim.tbl_filter(function(p) return not vim.list_contains(installed, p) end, parsers)
+      if #missing > 0 then
+        ts.install(missing)
+      end
       vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
           local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))

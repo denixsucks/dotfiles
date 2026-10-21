@@ -1,10 +1,10 @@
 local opt = vim.opt
 
-opt.hidden = true
+vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
 opt.number = true
 opt.cursorline = true
 opt.wrap = false
-opt.termguicolors = true
 opt.showmode = false
 opt.mouse = "a"
 opt.expandtab = false
@@ -15,31 +15,30 @@ opt.copyindent = true
 opt.preserveindent = true
 opt.splitright = true
 opt.splitbelow = true
+opt.splitkeep = "screen"
 opt.undofile = true
+opt.confirm = true
 opt.laststatus = 3
 opt.signcolumn = "yes"
 opt.updatetime = 250
+opt.timeoutlen = 400
 opt.scrolloff = 6
+opt.sidescrolloff = 8
+opt.smoothscroll = true
 opt.ignorecase = true
 opt.smartcase = true
+opt.pumheight = 12
+opt.winborder = "rounded"
+opt.list = true
+opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
+opt.fillchars = { eob = " ", fold = " ", foldopen = "", foldclose = "", foldsep = " ", diff = "╱" }
+opt.shortmess:append("I")
 opt.guicursor:append("i:blinkwait700-blinkon400-blinkoff250")
 
 opt.foldcolumn = "0"
 opt.foldlevel = 99
 opt.foldlevelstart = 99
 opt.foldenable = true
-
-opt.background = "dark"
-
-local function transparent()
-  for _, group in ipairs({ "Normal", "NormalFloat", "FloatBorder", "Pmenu", "SignColumn" }) do
-    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
-    hl.bg = nil
-    vim.api.nvim_set_hl(0, group, hl)
-  end
-end
-transparent()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent })
 
 if vim.uv.os_uname().sysname ~= "Linux" then
   opt.shell = "powershell"

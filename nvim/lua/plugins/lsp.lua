@@ -1,7 +1,7 @@
 return {
   {
     "mason-org/mason.nvim",
-    lazy = false,
+    cmd = "Mason",
     opts = {
       registries = {
         "github:mason-org/mason-registry",
@@ -9,7 +9,7 @@ return {
       },
       ui = {
         border = "rounded",
-        icons = { package_installed = "", package_pending = "", package_uninstalled = "" },
+        icons = { package_installed = "", package_pending = "", package_uninstalled = "" },
       },
     },
   },

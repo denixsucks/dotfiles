@@ -4,10 +4,10 @@ local silent = { silent = true }
 map({ "n", "i" }, "<C-z>", "<cmd>undo<cr>", silent)
 map({ "n", "i" }, "<C-r>", "<cmd>redo<cr>", silent)
 map({ "n", "i" }, "<C-s>", "<cmd>silent write<cr>", silent)
-map({ "n", "i" }, "<A-Up>", "<cmd>move .-2<cr>", silent)
-map({ "n", "i" }, "<A-Down>", "<cmd>move .+1<cr>", silent)
-map("v", "<A-Up>", ":move '<-2<cr>gv", silent)
-map("v", "<A-Down>", ":move '>+1<cr>gv", silent)
+map({ "n", "i" }, "<A-Up>", "<cmd>silent! move .-2<cr>", silent)
+map({ "n", "i" }, "<A-Down>", "<cmd>silent! move .+1<cr>", silent)
+map("v", "<A-Up>", ":<C-u>silent! '<,'>move '<-2<cr>gv", silent)
+map("v", "<A-Down>", ":<C-u>silent! '<,'>move '>+1<cr>gv", silent)
 map("v", "<RightMouse>", "y", silent)
 
 for _, key in ipairs({ "<C-_>", "<C-/>" }) do

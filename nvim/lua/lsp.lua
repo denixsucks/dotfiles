@@ -1,7 +1,19 @@
+local severity = vim.diagnostic.severity
+
 vim.diagnostic.config({
   severity_sort = true,
-  virtual_text = { severity = { min = vim.diagnostic.severity.WARN } },
-  float = { border = "rounded" },
+  underline = true,
+  update_in_insert = false,
+  virtual_text = { prefix = "●", spacing = 2, severity = { min = severity.WARN } },
+  signs = {
+    text = {
+      [severity.ERROR] = " ",
+      [severity.WARN] = " ",
+      [severity.INFO] = " ",
+      [severity.HINT] = "󰌵 ",
+    },
+  },
+  float = { border = "rounded", source = "if_many" },
 })
 
 vim.lsp.config("*", {
