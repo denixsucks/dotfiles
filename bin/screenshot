@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/screenshot.lock"
+flock -n 9 || exit 0
+
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+file="$dir/$(date +%F_%H-%M-%S).png"
+
+case "${1:-region}" in
+    region)
+        geometry="$(slurp)" || exit 0
+        grim -g "$geometry" "$file"
+        ;;
+    full)
+        grim "$file"
+        ;;
+esac
+
+wl-copy < "$file"

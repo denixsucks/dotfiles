@@ -178,7 +178,7 @@ PanelBase {
                     detail: "pick a region"
                     onClicked: {
                         root.bar.closePopout();
-                        root.run("sleep 0.4; mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy");
+                        root.run("sleep 0.4; ~/.local/bin/screenshot region");
                     }
                 }
             }

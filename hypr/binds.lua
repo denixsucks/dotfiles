@@ -176,8 +176,8 @@ bind(mod .. " + SHIFT + Q",         confirm("Log out?", "hyprctl dispatch 'hl.ds
 bind(mod .. " + SHIFT + X",         confirm("Shut down?", "systemctl poweroff"))
 bind(mod .. " + SHIFT + BackSpace", confirm("Reboot?", "systemctl reboot"))
 
-bind("Print",         d.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'))
-bind("SHIFT + Print", d.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'))
+bind("Print",         d.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot region"))
+bind("SHIFT + Print", d.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot full"))
 
 bind("XF86AudioRaiseVolume", d.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 bind("XF86AudioLowerVolume", d.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
