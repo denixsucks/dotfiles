@@ -16,49 +16,48 @@ Scope {
         WlrLayershell.layer: WlrLayer.Top
 
         Canvas {
-            id: canvas
             anchors.fill: parent
             onWidthChanged: requestPaint()
             onHeightChanged: requestPaint()
             onPaint: {
                 const ctx = getContext("2d");
                 const t = Theme.frame;
-                const top = Theme.height;
                 const r = Theme.frameRadius;
-                const x = t, y = top, w = width - 2 * t, h = height - top - t;
+                const x = t, y = t, w = width - 2 * t, h = height - t - Theme.height;
+
+                function inner(inset) {
+                    const a = x + inset, b = y + inset, c = x + w - inset, d = y + h - inset;
+                    ctx.moveTo(a + r, b);
+                    ctx.lineTo(c - r, b);
+                    ctx.arcTo(c, b, c, b + r, r);
+                    ctx.lineTo(c, d - r);
+                    ctx.arcTo(c, d, c - r, d, r);
+                    ctx.lineTo(a + r, d);
+                    ctx.arcTo(a, d, a, d - r, r);
+                    ctx.lineTo(a, b + r);
+                    ctx.arcTo(a, b, a + r, b, r);
+                    ctx.closePath();
+                }
+
                 ctx.reset();
-                ctx.fillStyle = Theme.glassBottom;
+                ctx.fillStyle = Theme.surface;
+                ctx.fillRule = Qt.OddEvenFill;
                 ctx.beginPath();
-                ctx.rect(0, top, width, height - top);
-                ctx.moveTo(x + r, y);
-                ctx.arcTo(x, y, x, y + r, r);
-                ctx.lineTo(x, y + h - r);
-                ctx.arcTo(x, y + h, x + r, y + h, r);
-                ctx.lineTo(x + w - r, y + h);
-                ctx.arcTo(x + w, y + h, x + w, y + h - r, r);
-                ctx.lineTo(x + w, y + r);
-                ctx.arcTo(x + w, y, x + w - r, y, r);
-                ctx.closePath();
-                ctx.fill("evenodd");
+                ctx.rect(0, 0, width, height);
+                inner(0);
+                ctx.fill();
+
                 ctx.beginPath();
-                ctx.moveTo(x + r, y + 0.5);
-                ctx.arcTo(x + 0.5, y + 0.5, x + 0.5, y + r, r);
-                ctx.lineTo(x + 0.5, y + h - r);
-                ctx.arcTo(x + 0.5, y + h - 0.5, x + r, y + h - 0.5, r);
-                ctx.lineTo(x + w - r, y + h - 0.5);
-                ctx.arcTo(x + w - 0.5, y + h - 0.5, x + w - 0.5, y + h - r, r);
-                ctx.lineTo(x + w - 0.5, y + r);
-                ctx.arcTo(x + w - 0.5, y + 0.5, x + w - r, y + 0.5, r);
-                ctx.closePath();
+                inner(0.5);
                 ctx.lineWidth = 1;
-                ctx.strokeStyle = Theme.edge;
+                ctx.strokeStyle = Theme.rim;
                 ctx.stroke();
             }
         }
     }
 
     Variants {
-        model: ["left", "right", "bottom"]
+        model: ["left", "right", "top"]
 
         PanelWindow {
             required property string modelData
@@ -66,8 +65,8 @@ Scope {
             anchors {
                 left: modelData !== "right"
                 right: modelData !== "left"
-                bottom: true
-                top: modelData !== "bottom"
+                top: true
+                bottom: modelData !== "top"
             }
             implicitWidth: Theme.frame
             implicitHeight: Theme.frame

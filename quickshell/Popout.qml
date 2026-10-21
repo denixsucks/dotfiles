@@ -24,8 +24,8 @@ PanelWindow {
     }
 
     screen: bar.screen
-    anchors { top: true; left: true; right: true }
-    margins.top: Theme.height
+    anchors { bottom: true; left: true; right: true }
+    margins.bottom: Theme.height
     exclusionMode: ExclusionMode.Ignore
     implicitHeight: 620
     color: "transparent"
@@ -42,14 +42,15 @@ PanelWindow {
 
     Item {
         id: frame
-        x: Math.max(6, Math.min(root.width - width - 6, root.anchorX - width / 2))
+        x: Math.max(Theme.frame, Math.min(root.width - width - Theme.frame, root.anchorX - width / 2))
+        y: root.height - height
         width: root.targetW + root.corner * 2
         height: card.height
         Behavior on x { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
         Behavior on width { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
 
-        Corner { x: 0; size: root.corner; opacity: Math.min(1, card.height / root.corner) }
-        Corner { x: frame.width - root.corner; size: root.corner; mirrored: true; opacity: Math.min(1, card.height / root.corner) }
+        Corner { x: 0; y: frame.height - root.corner; size: root.corner; opacity: Math.min(1, card.height / root.corner) }
+        Corner { x: frame.width - root.corner; y: frame.height - root.corner; size: root.corner; mirrored: true; opacity: Math.min(1, card.height / root.corner) }
 
         Rectangle {
             id: card
@@ -57,21 +58,15 @@ PanelWindow {
             width: frame.width - root.corner * 2
             height: root.targetH
             clip: true
-            bottomLeftRadius: Theme.panelRadius
-            bottomRightRadius: Theme.panelRadius
-            border.width: 0
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: Theme.glassBottom }
-                GradientStop { position: 0.12; color: Theme.panel }
-                GradientStop { position: 1.0; color: Theme.panelBottom }
-            }
+            topLeftRadius: Theme.panelRadius
+            topRightRadius: Theme.panelRadius
+            color: Theme.surface
             Behavior on height { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
 
             Rectangle {
-                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: Theme.panelRadius; rightMargin: Theme.panelRadius }
                 height: 1
-                color: Theme.panelEdge
-                opacity: 0.6
+                color: Theme.rim
             }
 
             Item {

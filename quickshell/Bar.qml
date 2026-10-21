@@ -26,7 +26,7 @@ PanelWindow {
     }
 
     screen: modelData
-    anchors { top: true; left: true; right: true }
+    anchors { bottom: true; left: true; right: true }
     implicitHeight: Theme.height
     color: "transparent"
     WlrLayershell.namespace: "quickshell-bar"
@@ -56,16 +56,6 @@ PanelWindow {
         }
     }
 
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: Theme.glassTop }
-            GradientStop { position: 0.48; color: Theme.glassMidTop }
-            GradientStop { position: 0.52; color: Theme.glassMidBottom }
-            GradientStop { position: 1.0; color: Theme.glassBottom }
-        }
-        Rectangle { anchors { top: parent.top; left: parent.left; right: parent.right } height: 1; color: Theme.highlight }
-    }
 
     Row {
         id: left

@@ -10,12 +10,12 @@ Canvas {
     onPaint: {
         const ctx = getContext("2d");
         ctx.reset();
-        ctx.fillStyle = Theme.glassBottom;
+        ctx.fillStyle = Theme.surface;
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(size, 0);
+        ctx.moveTo(0, size);
         ctx.lineTo(size, size);
-        ctx.arc(0, size, size, 0, -Math.PI / 2, true);
+        ctx.lineTo(size, 0);
+        ctx.arc(0, 0, size, 0, Math.PI / 2, false);
         ctx.closePath();
         ctx.fill();
     }

@@ -36,4 +36,6 @@ Singleton {
 
     readonly property int frame: 10
     readonly property int frameRadius: 20
+    readonly property color surface: Qt.rgba(200 / 255, 235 / 255, 1, 0.66)
+    readonly property color rim: Qt.rgba(1, 1, 1, 0.9)
 }
