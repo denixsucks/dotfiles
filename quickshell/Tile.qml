@@ -25,11 +25,11 @@ Rectangle {
             horizontalAlignment: Text.AlignHCenter
             text: root.icon
             font.pixelSize: Theme.fontSize + 4
-            color: root.checked ? "#ffffff" : Theme.fg
+            color: root.checked ? Theme.onAccent : Theme.fg
         }
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            Label { text: root.text; font.bold: true; color: root.checked ? "#ffffff" : Theme.fg }
+            Label { text: root.text; font.bold: true; color: root.checked ? Theme.onAccent : Theme.fg }
             Label {
                 visible: root.detail !== ""
                 text: root.detail
@@ -37,7 +37,8 @@ Rectangle {
                 width: root.width - 60
                 elide: Text.ElideRight
                 font.pixelSize: Theme.fontSize - 2
-                color: root.checked ? Qt.rgba(1, 1, 1, 0.8) : Theme.faint
+                color: root.checked ? Theme.onAccent : Theme.faint
+                opacity: root.checked ? 0.75 : 1
             }
         }
     }

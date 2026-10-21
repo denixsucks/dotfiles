@@ -57,4 +57,13 @@ Item {
         text: root.label
         color: Theme.accent
     }
+
+    Connections {
+        target: Theme
+        function onSurfaceChanged() { canvas.requestPaint(); }
+        function onRimChanged() { canvas.requestPaint(); }
+        function onAccentChanged() { canvas.requestPaint(); }
+        function onTrackChanged() { canvas.requestPaint(); }
+        function onFgChanged() { canvas.requestPaint(); }
+    }
 }

@@ -1,0 +1,70 @@
+* {
+    font: "BlexMono Nerd Font Propo 14";
+    fg: #c0caf5;
+    dim: #a9b1d6;
+    accent: #7aa2f7;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 760px;
+    background-color: rgba(26, 27, 38, 0.55);
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02), rgba(26, 27, 38, 0.25));
+    border: 2px;
+    border-color: @accent;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    spacing: 10px;
+    padding: 6px 8px;
+    margin: 0 0 10px 0;
+    border: 1px;
+    border-color: rgba(255, 255, 255, 0.20);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "";
+    cursor: text;
+}
+
+listview {
+    lines: 12;
+    scrollbar: false;
+    spacing: 2px;
+}
+
+element {
+    padding: 4px 6px;
+    spacing: 8px;
+    border-radius: 6px;
+}
+
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: rgba(122, 162, 247, 0.22);
+    border: 1px;
+    border-color: rgba(122, 162, 247, 0.6);
+    text-color: @fg;
+}
+
+element-icon {
+    size: 18px;
+}
+
+element-text {
+    text-color: inherit;
+}

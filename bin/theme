@@ -14,17 +14,17 @@ fi
 
 name="$1"
 [[ -d "$THEMES/$name" ]] || { echo "no theme '$name' in $THEMES" >&2; exit 1; }
+export WALLPAPER_POS="${2:-center}"
 
 ln -sfn "$name" "$THEMES/current"
 
-hyprctl reload >/dev/null
-pkill -x quickshell 2>/dev/null || true
-setsid quickshell >/dev/null 2>&1 < /dev/null &
-makoctl reload 2>/dev/null || true
-pkill -x hyprpaper 2>/dev/null || true
-setsid hyprpaper >/dev/null 2>&1 < /dev/null &
 "$REPO/bin/wallpaper" --restore >/dev/null 2>&1 &
-
-sleep 1
-notify-send -a theme "Theme: $name"
+if pgrep -x quickshell >/dev/null; then
+    qs ipc call theme reload >/dev/null 2>&1 || true
+else
+    setsid quickshell >/dev/null 2>&1 < /dev/null &
+fi
+hyprctl reload >/dev/null
+makoctl reload 2>/dev/null || true
+wait
 echo "theme: $name"

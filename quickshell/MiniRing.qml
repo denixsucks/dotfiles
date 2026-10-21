@@ -27,4 +27,13 @@ Canvas {
         ring(c - 1.5, outer, Theme.accent);
         ring(c - 5, inner, Theme.fg);
     }
+
+    Connections {
+        target: Theme
+        function onSurfaceChanged() { root.requestPaint(); }
+        function onRimChanged() { root.requestPaint(); }
+        function onAccentChanged() { root.requestPaint(); }
+        function onTrackChanged() { root.requestPaint(); }
+        function onFgChanged() { root.requestPaint(); }
+    }
 }

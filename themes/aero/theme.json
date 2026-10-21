@@ -1,0 +1,96 @@
+{
+  "font": "Selawik",
+  "fontSize": 14,
+  "height": 30,
+  "radius": 10,
+  "panelRadius": 14,
+  "frame": 10,
+  "frameRadius": 20,
+  "wallpaper": "/home/denix/git/dotfiles-hypr/themes/aero/wallpaper.png",
+  "colors": {
+    "fg": [
+      11,
+      53,
+      86,
+      1
+    ],
+    "dim": [
+      42,
+      106,
+      150,
+      1
+    ],
+    "faint": [
+      111,
+      147,
+      173,
+      1
+    ],
+    "accent": [
+      14,
+      111,
+      179,
+      1
+    ],
+    "onAccent": [
+      255,
+      255,
+      255,
+      1
+    ],
+    "shadow": [
+      255,
+      255,
+      255,
+      0.85
+    ],
+    "surface": [
+      200,
+      235,
+      255,
+      0.66
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.9
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.7
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.45
+    ],
+    "track": [
+      11,
+      53,
+      86,
+      0.18
+    ],
+    "pill": [
+      47,
+      180,
+      240,
+      0.55
+    ],
+    "pillBorder": [
+      255,
+      255,
+      255,
+      0.9
+    ],
+    "selected": [
+      47,
+      180,
+      240,
+      0.3
+    ]
+  }
+}

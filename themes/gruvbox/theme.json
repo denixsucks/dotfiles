@@ -1,0 +1,96 @@
+{
+  "font": "GohuFont 14 Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/alzzzimi-20211228botwss-s3s.jpg",
+  "colors": {
+    "fg": [
+      235,
+      219,
+      178,
+      1
+    ],
+    "dim": [
+      189,
+      174,
+      147,
+      1
+    ],
+    "faint": [
+      124,
+      111,
+      100,
+      1
+    ],
+    "accent": [
+      254,
+      128,
+      25,
+      1
+    ],
+    "onAccent": [
+      40,
+      40,
+      40,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      40,
+      40,
+      40,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      254,
+      128,
+      25,
+      0.22
+    ],
+    "pillBorder": [
+      254,
+      128,
+      25,
+      0.65
+    ],
+    "selected": [
+      254,
+      128,
+      25,
+      0.18
+    ]
+  }
+}

@@ -4,25 +4,35 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 theme="$(basename "$(readlink -f "$REPO/themes/current")")"
 state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/wallpaper-$theme"
+pos="${WALLPAPER_POS:-center}"
+
+current() {
+    if [[ -f "$state" && -f "$(<"$state")" ]]; then
+        cat "$state"
+    else
+        jq -r '.wallpaper' "$REPO/themes/current/theme.json"
+    fi
+}
 
 apply() {
-    for _ in $(seq 1 25); do
-        if hyprctl hyprpaper listactive >/dev/null 2>&1 && ! hyprctl hyprpaper listactive 2>&1 | grep -qi error; then
-            hyprctl hyprpaper wallpaper ",$1" >/dev/null && return 0
-        fi
-        sleep 0.2
+    for _ in $(seq 1 50); do
+        awww query >/dev/null 2>&1 && break
+        sleep 0.1
     done
-    return 1
+    awww img "$1" \
+        --transition-type grow \
+        --transition-pos "$pos" \
+        --transition-duration 1.1 \
+        --transition-fps 144 \
+        --transition-bezier .3,0,.2,1
 }
 
 case "${1:-}" in
     "")
-        if [[ -f "$state" ]]; then cat "$state"; else awk -F'= *' '/path/ {print $2; exit}' "$REPO/themes/current/hyprpaper.conf" | sed "s|^~|$HOME|"; fi
+        current
         ;;
     --restore)
-        [[ -f "$state" ]] || exit 0
-        path="$(<"$state")"
-        [[ -f "$path" ]] && apply "$path"
+        apply "$(current)"
         ;;
     *)
         path="$(readlink -f "$1")"

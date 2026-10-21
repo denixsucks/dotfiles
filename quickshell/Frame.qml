@@ -16,9 +16,19 @@ Scope {
         WlrLayershell.layer: WlrLayer.Top
 
         Canvas {
+            id: canvas
             anchors.fill: parent
             onWidthChanged: requestPaint()
             onHeightChanged: requestPaint()
+            Connections {
+                target: Theme
+                function onSurfaceChanged() { canvas.requestPaint(); }
+                function onRimChanged() { canvas.requestPaint(); }
+                function onAccentChanged() { canvas.requestPaint(); }
+                function onTrackChanged() { canvas.requestPaint(); }
+                function onFgChanged() { canvas.requestPaint(); }
+            }
+
             onPaint: {
                 const ctx = getContext("2d");
                 const t = Theme.frame;

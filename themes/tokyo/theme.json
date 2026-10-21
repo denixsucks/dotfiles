@@ -1,0 +1,96 @@
+{
+  "font": "BlexMono Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/G4ddsI3X0AAqwl2.jpg",
+  "colors": {
+    "fg": [
+      192,
+      202,
+      245,
+      1
+    ],
+    "dim": [
+      169,
+      177,
+      214,
+      1
+    ],
+    "faint": [
+      86,
+      95,
+      137,
+      1
+    ],
+    "accent": [
+      122,
+      162,
+      247,
+      1
+    ],
+    "onAccent": [
+      26,
+      27,
+      38,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      26,
+      27,
+      38,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      122,
+      162,
+      247,
+      0.22
+    ],
+    "pillBorder": [
+      122,
+      162,
+      247,
+      0.65
+    ],
+    "selected": [
+      122,
+      162,
+      247,
+      0.18
+    ]
+  }
+}

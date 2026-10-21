@@ -1,0 +1,96 @@
+{
+  "font": "Inter",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/5650497-girls-last-tour-wallpapers.jpg",
+  "colors": {
+    "fg": [
+      236,
+      239,
+      244,
+      1
+    ],
+    "dim": [
+      216,
+      222,
+      233,
+      1
+    ],
+    "faint": [
+      123,
+      136,
+      161,
+      1
+    ],
+    "accent": [
+      136,
+      192,
+      208,
+      1
+    ],
+    "onAccent": [
+      46,
+      52,
+      64,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      46,
+      52,
+      64,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      136,
+      192,
+      208,
+      0.22
+    ],
+    "pillBorder": [
+      136,
+      192,
+      208,
+      0.65
+    ],
+    "selected": [
+      136,
+      192,
+      208,
+      0.18
+    ]
+  }
+}

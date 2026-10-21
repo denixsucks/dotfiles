@@ -18,7 +18,7 @@ Rectangle {
     Label {
         anchors.centerIn: parent
         text: root.icon
-        color: root.checked ? "#ffffff" : Theme.fg
+        color: root.checked ? Theme.onAccent : Theme.fg
         font.pixelSize: Theme.fontSize + 2
     }
 

@@ -34,8 +34,18 @@ PanelBase {
 
     onTabChanged: refresh()
 
+    Connections {
+        target: Theme
+        function onDataChanged() { if (root.tab === "themes") themeList.running = true; }
+    }
+
     function run(cmd) {
         Quickshell.execDetached(["sh", "-c", cmd]);
+    }
+
+    function pos(item) {
+        const p = item.mapToItem(null, item.width / 2, item.height / 2);
+        return Math.round(p.x) + "," + Math.round(Theme.height + 620 - p.y);
     }
 
     function greeting() {
@@ -70,14 +80,16 @@ PanelBase {
 
     Process {
         id: themeList
-        command: ["sh", "-c", "repo=$(dirname \"$(readlink -f ~/.local/bin/theme)\")/..; basename \"$(readlink -f $repo/themes/current)\"; for d in $repo/themes/*/; do n=$(basename $d); [ \"$n\" = current ] && continue; w=$(awk -F'= *' '/path/ {print $2; exit}' $d/hyprpaper.conf | sed \"s|^~/.config/hypr/theme/|$d|; s|^~|$HOME|\"); a=$(grep -o 'accent: \"#[0-9a-fA-F]*' $d/quickshell.qml | cut -d'\"' -f2); s=$(grep -o 'property string font: \"[^\"]*' $d/quickshell.qml | cut -d'\"' -f2); echo \"$n|$w|$a|$s\"; done"]
+        command: ["sh", "-c", "repo=$(dirname \"$(readlink -f ~/.local/bin/theme)\")/..; basename \"$(readlink -f $repo/themes/current)\"; for d in $repo/themes/*/; do n=$(basename $d); [ \"$n\" = current ] && continue; [ -f $d/theme.json ] && echo \"$n|$(tr -d '\\n' < $d/theme.json)\"; done"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.trim().split("\n");
                 root.currentTheme = lines.shift() || "";
                 root.themes = lines.filter(l => l.indexOf("|") > 0).map(l => {
-                    const p = l.split("|");
-                    return { name: p[0], wallpaper: p[1], accent: p[2] || "#ffffff", font: p[3] || "" };
+                    const i = l.indexOf("|");
+                    const t = JSON.parse(l.slice(i + 1));
+                    const a = t.colors.accent, b = t.colors.surface;
+                    return { name: l.slice(0, i), wallpaper: t.wallpaper, accent: Qt.rgba(a[0] / 255, a[1] / 255, a[2] / 255, 1), base: Qt.rgba(b[0] / 255, b[1] / 255, b[2] / 255, 1), font: t.font };
                 });
             }
         }
@@ -105,7 +117,7 @@ PanelBase {
                         id: tabLabel
                         anchors.centerIn: parent
                         text: modelData.icon + "  " + modelData.text
-                        color: parent.current ? "#ffffff" : Theme.fg
+                        color: parent.current ? Theme.onAccent : Theme.fg
                     }
                     MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.tab = modelData.id }
                 }
@@ -232,7 +244,7 @@ PanelBase {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 root.currentWallpaper = thumb.modelData;
-                                Quickshell.execDetached([root.home + "/.local/bin/wallpaper", thumb.modelData]);
+                                Quickshell.execDetached(["env", "WALLPAPER_POS=" + root.pos(thumb), root.home + "/.local/bin/wallpaper", thumb.modelData]);
                             }
                         }
                     }
@@ -240,18 +252,18 @@ PanelBase {
             }
         }
 
-        Row {
+        Grid {
             visible: root.tab === "themes"
-            spacing: 12
-            anchors.horizontalCenter: parent.horizontalCenter
+            columns: 3
+            spacing: 10
             Repeater {
                 model: root.tab === "themes" ? root.themes : []
                 Rectangle {
                     id: card
                     required property var modelData
                     readonly property bool current: modelData.name === root.currentTheme
-                    width: 258
-                    height: 190
+                    width: 173
+                    height: 132
                     radius: 14
                     color: cardArea.containsMouse ? Theme.hover : Theme.track
                     border.width: current ? 2 : 0
@@ -260,22 +272,22 @@ PanelBase {
                     ClipImage {
                         x: 8; y: 8
                         width: parent.width - 16
-                        height: 130
+                        height: 86
                         radius: 10
                         source: "file://" + card.modelData.wallpaper
                     }
                     Row {
-                        x: 14
+                        x: 12
                         anchors.bottom: parent.bottom
-                        anchors.bottomMargin: 14
-                        spacing: 10
-                        Rectangle { width: 16; height: 16; radius: 8; color: card.modelData.accent; anchors.verticalCenter: parent.verticalCenter }
-                        Label { text: card.modelData.name; font.bold: true }
+                        anchors.bottomMargin: 11
+                        spacing: 8
+                        Rectangle { width: 14; height: 14; radius: 7; color: card.modelData.accent; anchors.verticalCenter: parent.verticalCenter }
+                        Label { text: card.modelData.name; font.bold: true; font.family: card.modelData.font }
                     }
                     Label {
                         visible: card.current
-                        anchors { right: parent.right; bottom: parent.bottom; margins: 14 }
-                        text: " active"
+                        anchors { right: parent.right; bottom: parent.bottom; margins: 11 }
+                        text: ""
                         color: Theme.accent
                     }
                     MouseArea {
@@ -283,7 +295,12 @@ PanelBase {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!card.current) Quickshell.execDetached([root.home + "/.local/bin/theme", card.modelData.name])
+                        onClicked: {
+                            if (card.current)
+                                return;
+                            root.currentTheme = card.modelData.name;
+                            Quickshell.execDetached([root.home + "/.local/bin/theme", card.modelData.name, root.pos(card)]);
+                        }
                     }
                 }
             }

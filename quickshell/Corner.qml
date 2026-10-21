@@ -19,4 +19,13 @@ Canvas {
         ctx.closePath();
         ctx.fill();
     }
+
+    Connections {
+        target: Theme
+        function onSurfaceChanged() { root.requestPaint(); }
+        function onRimChanged() { root.requestPaint(); }
+        function onAccentChanged() { root.requestPaint(); }
+        function onTrackChanged() { root.requestPaint(); }
+        function onFgChanged() { root.requestPaint(); }
+    }
 }

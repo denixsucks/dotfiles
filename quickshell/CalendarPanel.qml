@@ -109,7 +109,7 @@ PanelBase {
                         anchors.centerIn: parent
                         text: day.modelData.getDate()
                         font.bold: day.today
-                        color: day.today ? "#ffffff" : day.inMonth ? Theme.fg : Theme.faint
+                        color: day.today ? Theme.onAccent : day.inMonth ? Theme.fg : Theme.faint
                         opacity: day.inMonth ? 1 : 0.5
                     }
                     MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }

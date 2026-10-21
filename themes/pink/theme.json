@@ -1,0 +1,96 @@
+{
+  "font": "Terminess Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/HKdsJ36aoAAiop0.jpg",
+  "colors": {
+    "fg": [
+      242,
+      242,
+      242,
+      1
+    ],
+    "dim": [
+      181,
+      181,
+      181,
+      1
+    ],
+    "faint": [
+      138,
+      138,
+      138,
+      1
+    ],
+    "accent": [
+      233,
+      58,
+      154,
+      1
+    ],
+    "onAccent": [
+      255,
+      255,
+      255,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      20,
+      20,
+      22,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      233,
+      58,
+      154,
+      0.22
+    ],
+    "pillBorder": [
+      233,
+      58,
+      154,
+      0.65
+    ],
+    "selected": [
+      233,
+      58,
+      154,
+      0.18
+    ]
+  }
+}

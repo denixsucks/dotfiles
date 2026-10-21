@@ -1,0 +1,96 @@
+{
+  "font": "Ubuntu Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/my-neighbor-totoro-004.jpg",
+  "colors": {
+    "fg": [
+      211,
+      198,
+      170,
+      1
+    ],
+    "dim": [
+      157,
+      169,
+      160,
+      1
+    ],
+    "faint": [
+      122,
+      132,
+      120,
+      1
+    ],
+    "accent": [
+      167,
+      192,
+      128,
+      1
+    ],
+    "onAccent": [
+      45,
+      53,
+      59,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      45,
+      53,
+      59,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      167,
+      192,
+      128,
+      0.22
+    ],
+    "pillBorder": [
+      167,
+      192,
+      128,
+      0.65
+    ],
+    "selected": [
+      167,
+      192,
+      128,
+      0.18
+    ]
+  }
+}
