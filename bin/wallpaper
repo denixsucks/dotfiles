@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+theme="$(basename "$(readlink -f "$REPO/themes/current")")"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/wallpaper-$theme"
+
+apply() {
+    for _ in $(seq 1 25); do
+        if hyprctl hyprpaper listactive >/dev/null 2>&1 && ! hyprctl hyprpaper listactive 2>&1 | grep -qi error; then
+            hyprctl hyprpaper wallpaper ",$1" >/dev/null && return 0
+        fi
+        sleep 0.2
+    done
+    return 1
+}
+
+case "${1:-}" in
+    "")
+        if [[ -f "$state" ]]; then cat "$state"; else awk -F'= *' '/path/ {print $2; exit}' "$REPO/themes/current/hyprpaper.conf" | sed "s|^~|$HOME|"; fi
+        ;;
+    --restore)
+        [[ -f "$state" ]] || exit 0
+        path="$(<"$state")"
+        [[ -f "$path" ]] && apply "$path"
+        ;;
+    *)
+        path="$(readlink -f "$1")"
+        [[ -f "$path" ]] || { echo "no such file: $1" >&2; exit 1; }
+        mkdir -p "$(dirname "$state")"
+        echo "$path" > "$state"
+        apply "$path"
+        ;;
+esac

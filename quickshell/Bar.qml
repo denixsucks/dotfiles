@@ -68,8 +68,13 @@ PanelWindow {
 
     IpcHandler {
         target: "bar-" + bar.modelData.name
+        function dash(tab: string): void {
+            popout.panels.dash.tab = tab;
+            if (popout.current !== "dash")
+                popout.toggle("dash", dashButton);
+        }
         function toggle(name: string): void {
-            const items = { sound: soundModule, wifi: wifiModule, media: mediaPill, perf: cpuModule };
+            const items = { sound: soundModule, wifi: wifiModule, media: mediaPill, perf: cpuModule, dash: dashButton };
             popout.toggle(name, items[name] || center);
         }
     }
@@ -79,6 +84,12 @@ PanelWindow {
         id: left
         anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
         spacing: 4
+
+        Module {
+            id: dashButton
+            Label { text: ""; color: Theme.accent; font.pixelSize: Theme.fontSize + 3 }
+            onClicked: popout.toggle("dash", dashButton)
+        }
 
         Tags { monitor: bar.monitor }
 

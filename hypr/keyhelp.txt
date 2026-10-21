@@ -8,6 +8,7 @@ Super+D                 dolphin
 Super+R                 rofi (apps + commands)
 Alt+Space               rofi (apps only)
 Super+V                 clipboard history
+Super+Esc               dashboard (toggles, wallpapers, themes, power)
 Print / Shift+Print     screenshot region / full (saved + copied)
 ── windows ──────────────────────────────────
 Super+←↓↑→ / Super+H,L  focus

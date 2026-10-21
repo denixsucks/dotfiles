@@ -11,7 +11,7 @@ PanelWindow {
     property real anchorX: 0
     readonly property bool open: current !== ""
     readonly property int corner: 14
-    readonly property var panels: ({ sound: sound, wifi: wifi, calendar: calendar, media: media, perf: perf, osd: osd })
+    readonly property var panels: ({ sound: sound, wifi: wifi, calendar: calendar, media: media, perf: perf, osd: osd, dash: dash })
     readonly property Item panel: panels[shown] || calendar
     readonly property real targetW: panel.implicitWidth + 36
     readonly property real targetH: open ? panel.implicitHeight + 30 : 0
@@ -102,6 +102,7 @@ PanelWindow {
                 MediaPanel { id: media; active: root.open && root.shown === "media"; bar: root.bar }
                 PerfPanel { id: perf; active: root.open && root.shown === "perf"; bar: root.bar }
                 OsdPanel { id: osd; active: root.open && root.shown === "osd" }
+                DashPanel { id: dash; active: root.open && root.shown === "dash"; bar: root.bar }
             }
         }
     }
