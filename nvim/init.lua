@@ -1,0 +1,5 @@
+vim.loader.enable()
+require("settings")
+require("keybinds")
+require("bootstrap")
+require("lsp")
