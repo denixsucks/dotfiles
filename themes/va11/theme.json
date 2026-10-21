@@ -1,0 +1,96 @@
+{
+  "font": "ProFont IIx Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/wallhaven-rrzm1m.jpg",
+  "colors": {
+    "fg": [
+      247,
+      232,
+      255,
+      1
+    ],
+    "dim": [
+      209,
+      179,
+      230,
+      1
+    ],
+    "faint": [
+      124,
+      94,
+      150,
+      1
+    ],
+    "accent": [
+      255,
+      61,
+      139,
+      1
+    ],
+    "onAccent": [
+      255,
+      255,
+      255,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      23,
+      15,
+      38,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      255,
+      61,
+      139,
+      0.22
+    ],
+    "pillBorder": [
+      255,
+      61,
+      139,
+      0.65
+    ],
+    "selected": [
+      255,
+      61,
+      139,
+      0.18
+    ]
+  }
+}

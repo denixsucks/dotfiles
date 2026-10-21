@@ -1,0 +1,96 @@
+{
+  "font": "GeistMono Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/dark-street.jpg",
+  "colors": {
+    "fg": [
+      255,
+      255,
+      255,
+      1
+    ],
+    "dim": [
+      160,
+      160,
+      160,
+      1
+    ],
+    "faint": [
+      80,
+      80,
+      80,
+      1
+    ],
+    "accent": [
+      255,
+      199,
+      153,
+      1
+    ],
+    "onAccent": [
+      16,
+      16,
+      16,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      16,
+      16,
+      16,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      255,
+      199,
+      153,
+      0.22
+    ],
+    "pillBorder": [
+      255,
+      199,
+      153,
+      0.65
+    ],
+    "selected": [
+      255,
+      199,
+      153,
+      0.18
+    ]
+  }
+}

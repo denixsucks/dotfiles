@@ -1,0 +1,96 @@
+{
+  "font": "Maple Mono NF",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/blossoms2.jpg",
+  "colors": {
+    "fg": [
+      76,
+      79,
+      105,
+      1
+    ],
+    "dim": [
+      92,
+      95,
+      119,
+      1
+    ],
+    "faint": [
+      156,
+      160,
+      176,
+      1
+    ],
+    "accent": [
+      136,
+      57,
+      239,
+      1
+    ],
+    "onAccent": [
+      239,
+      241,
+      245,
+      1
+    ],
+    "shadow": [
+      255,
+      255,
+      255,
+      0.7
+    ],
+    "surface": [
+      239,
+      241,
+      245,
+      0.72
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.8
+    ],
+    "separator": [
+      76,
+      79,
+      105,
+      0.18
+    ],
+    "hover": [
+      76,
+      79,
+      105,
+      0.08
+    ],
+    "track": [
+      76,
+      79,
+      105,
+      0.12
+    ],
+    "pill": [
+      136,
+      57,
+      239,
+      0.22
+    ],
+    "pillBorder": [
+      136,
+      57,
+      239,
+      0.65
+    ],
+    "selected": [
+      136,
+      57,
+      239,
+      0.18
+    ]
+  }
+}

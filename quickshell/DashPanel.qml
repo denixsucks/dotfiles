@@ -80,16 +80,18 @@ PanelBase {
 
     Process {
         id: themeList
-        command: ["sh", "-c", "repo=$(dirname \"$(readlink -f ~/.local/bin/theme)\")/..; basename \"$(readlink -f $repo/themes/current)\"; for d in $repo/themes/*/; do n=$(basename $d); [ \"$n\" = current ] && continue; [ -f $d/theme.json ] && echo \"$n|$(tr -d '\\n' < $d/theme.json)\"; done"]
+        command: ["sh", "-c", "repo=$(dirname \"$(readlink -f ~/.local/bin/theme)\")/..; basename \"$(readlink -f $repo/themes/current)\"; for d in $repo/themes/*/; do n=$(basename $d); [ \"$n\" = current ] && continue; st=${XDG_STATE_HOME:-$HOME/.local/state}/hypr/wallpaper-$n; w=; [ -f $st ] && w=$(cat $st) && [ -f \"$w\" ] || w=; [ -f $d/theme.json ] && echo \"$n|$w|$(tr -d '\\n' < $d/theme.json)\"; done"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.trim().split("\n");
                 root.currentTheme = lines.shift() || "";
                 root.themes = lines.filter(l => l.indexOf("|") > 0).map(l => {
                     const i = l.indexOf("|");
-                    const t = JSON.parse(l.slice(i + 1));
+                    const j = l.indexOf("|", i + 1);
+                    const saved = l.slice(i + 1, j);
+                    const t = JSON.parse(l.slice(j + 1));
                     const a = t.colors.accent, b = t.colors.surface;
-                    return { name: l.slice(0, i), wallpaper: t.wallpaper, accent: Qt.rgba(a[0] / 255, a[1] / 255, a[2] / 255, 1), base: Qt.rgba(b[0] / 255, b[1] / 255, b[2] / 255, 1), font: t.font };
+                    return { name: l.slice(0, i), wallpaper: saved || t.wallpaper, accent: Qt.rgba(a[0] / 255, a[1] / 255, a[2] / 255, 1), base: Qt.rgba(b[0] / 255, b[1] / 255, b[2] / 255, 1), font: t.font };
                 });
             }
         }
@@ -245,6 +247,8 @@ PanelBase {
                             onClicked: {
                                 root.currentWallpaper = thumb.modelData;
                                 Quickshell.execDetached(["env", "WALLPAPER_POS=" + root.pos(thumb), root.home + "/.local/bin/wallpaper", thumb.modelData]);
+                                const t = root.themes.map(x => x.name === root.currentTheme ? Object.assign({}, x, { wallpaper: thumb.modelData }) : x);
+                                root.themes = t;
                             }
                         }
                     }
@@ -252,54 +256,63 @@ PanelBase {
             }
         }
 
-        Grid {
+        Flickable {
             visible: root.tab === "themes"
-            columns: 4
-            spacing: 10
-            Repeater {
-                model: root.tab === "themes" ? root.themes : []
-                Rectangle {
-                    id: card
-                    required property var modelData
-                    readonly property bool current: modelData.name === root.currentTheme
-                    width: 127
-                    height: 112
-                    radius: 14
-                    color: cardArea.containsMouse ? Theme.hover : Theme.track
-                    border.width: current ? 2 : 0
-                    border.color: Theme.accent
+            width: parent.width
+            height: Math.min(themeGrid.implicitHeight, 372)
+            contentHeight: themeGrid.implicitHeight
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
 
-                    ClipImage {
-                        x: 8; y: 8
-                        width: parent.width - 16
-                        height: 66
-                        radius: 9
-                        source: "file://" + card.modelData.wallpaper
-                    }
-                    Row {
-                        x: 10
-                        anchors.bottom: parent.bottom
-                        anchors.bottomMargin: 10
-                        spacing: 6
-                        Rectangle { width: 12; height: 12; radius: 6; color: card.modelData.accent; anchors.verticalCenter: parent.verticalCenter }
-                        Label { text: card.modelData.name; font.bold: true; font.family: card.modelData.font; font.pixelSize: Theme.fontSize - 1; width: 84; elide: Text.ElideRight }
-                    }
-                    Label {
-                        visible: card.current
-                        anchors { right: parent.right; bottom: parent.bottom; margins: 10 }
-                        text: ""
-                        color: Theme.accent
-                    }
-                    MouseArea {
-                        id: cardArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            if (card.current)
-                                return;
-                            root.currentTheme = card.modelData.name;
-                            Quickshell.execDetached([root.home + "/.local/bin/theme", card.modelData.name, root.pos(card)]);
+            Grid {
+                id: themeGrid
+                columns: 4
+                spacing: 10
+                Repeater {
+                    model: root.tab === "themes" ? root.themes : []
+                    Rectangle {
+                        id: card
+                        required property var modelData
+                        readonly property bool current: modelData.name === root.currentTheme
+                        width: 127
+                        height: 112
+                        radius: 14
+                        color: cardArea.containsMouse ? Theme.hover : Theme.track
+                        border.width: current ? 2 : 0
+                        border.color: Theme.accent
+
+                        ClipImage {
+                            x: 8; y: 8
+                            width: parent.width - 16
+                            height: 66
+                            radius: 9
+                            source: "file://" + card.modelData.wallpaper
+                        }
+                        Row {
+                            x: 10
+                            anchors.bottom: parent.bottom
+                            anchors.bottomMargin: 10
+                            spacing: 6
+                            Rectangle { width: 12; height: 12; radius: 6; color: card.modelData.accent; anchors.verticalCenter: parent.verticalCenter }
+                            Label { text: card.modelData.name; font.bold: true; font.family: card.modelData.font; font.pixelSize: Theme.fontSize - 1; width: 84; elide: Text.ElideRight }
+                        }
+                        Label {
+                            visible: card.current
+                            anchors { right: parent.right; bottom: parent.bottom; margins: 10 }
+                            text: ""
+                            color: Theme.accent
+                        }
+                        MouseArea {
+                            id: cardArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                if (card.current)
+                                    return;
+                                root.currentTheme = card.modelData.name;
+                                Quickshell.execDetached([root.home + "/.local/bin/theme", card.modelData.name, root.pos(card)]);
+                            }
                         }
                     }
                 }

@@ -1,0 +1,96 @@
+{
+  "font": "Iosevka Nerd Font Propo",
+  "fontSize": 14,
+  "height": 28,
+  "radius": 5,
+  "panelRadius": 12,
+  "frame": 10,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/Wallpapers/wallhaven-1pw769.jpg",
+  "colors": {
+    "fg": [
+      220,
+      215,
+      186,
+      1
+    ],
+    "dim": [
+      200,
+      192,
+      147,
+      1
+    ],
+    "faint": [
+      114,
+      113,
+      105,
+      1
+    ],
+    "accent": [
+      126,
+      156,
+      216,
+      1
+    ],
+    "onAccent": [
+      31,
+      31,
+      40,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      31,
+      31,
+      40,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      126,
+      156,
+      216,
+      0.22
+    ],
+    "pillBorder": [
+      126,
+      156,
+      216,
+      0.65
+    ],
+    "selected": [
+      126,
+      156,
+      216,
+      0.18
+    ]
+  }
+}
