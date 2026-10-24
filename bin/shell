@@ -21,14 +21,17 @@ if [[ "$1" == noctalia ]]; then
     pkill -x mako 2>/dev/null || true
     pkill -x awww-daemon 2>/dev/null || true
     pgrep -x noctalia >/dev/null || start noctalia
+    sleep 0.3
+    start env QS_FRAME_ONLY=1 quickshell
     sleep 2
     "$REPO/bin/noctalia-theme" >/dev/null 2>&1 || true
 else
     pkill -x noctalia 2>/dev/null || true
+    pkill -x quickshell 2>/dev/null || true
     sleep 0.5
     pgrep -x awww-daemon >/dev/null || start awww-daemon
     pgrep -x mako >/dev/null || start mako
-    pgrep -x quickshell >/dev/null || start quickshell
+    start quickshell
     "$REPO/bin/wallpaper" --restore >/dev/null 2>&1 &
 fi
 echo "shell: $1"

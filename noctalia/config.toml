@@ -6,7 +6,7 @@ setup_wizard_enabled = false
 polkit_agent = false
 
     [shell.screen_corners]
-    enabled = true
+    enabled = false
     size = 16
 
 [theme.templates]
@@ -20,7 +20,6 @@ order = ["default"]
 
     [bar.default]
     position = "bottom"
-    thickness = 30
     margin_ends = 0
     margin_edge = 0
     margin_opposite_edge = 0
@@ -29,7 +28,7 @@ order = ["default"]
     radius_top_right = 0
     radius_bottom_left = 0
     radius_bottom_right = 0
-    concave_edge_corners = true
+    concave_edge_corners = false
     background_opacity = 0.62
     compositor_blur = true
     shadow = false

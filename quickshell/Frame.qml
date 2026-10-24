@@ -4,7 +4,9 @@ import Quickshell.Wayland
 
 Scope {
     id: root
-    required property var screen
+    property var modelData: null
+    property var screen: modelData
+    property bool paintBar: true
 
     PanelWindow {
         screen: root.screen
@@ -53,7 +55,7 @@ Scope {
                 ctx.fillStyle = Theme.surface;
                 ctx.fillRule = Qt.OddEvenFill;
                 ctx.beginPath();
-                ctx.rect(0, 0, width, height);
+                ctx.rect(0, 0, width, root.paintBar ? height : height - Theme.height);
                 inner(0);
                 ctx.fill();
 

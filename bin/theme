@@ -27,6 +27,7 @@ if [[ "$("$REPO/bin/shell")" != noctalia ]]; then
     fi
 else
     "$REPO/bin/noctalia-theme" >/dev/null 2>&1 &
+    qs ipc call theme reload >/dev/null 2>&1 || true
 fi
 hyprctl reload >/dev/null
 makoctl reload 2>/dev/null || true

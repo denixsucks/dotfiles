@@ -15,6 +15,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hypridle")
     if shell() == "noctalia" then
         hl.exec_cmd("noctalia")
+        hl.exec_cmd("env QS_FRAME_ONLY=1 quickshell")
     else
         hl.exec_cmd("awww-daemon")
         hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/wallpaper --restore")

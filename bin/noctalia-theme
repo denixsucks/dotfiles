@@ -82,6 +82,7 @@ font = theme.get("font", "Terminess Nerd Font Propo")
 mode = "light" if light else "dark"
 open(os.path.join(conf, "active-theme.toml"), "w").write(
     f'[shell]\nfont_family = "{font}"\n\n[theme]\nsource = "custom"\ncustom_palette = "{name}"\nmode = "{mode}"\n'
+    f'\n[bar.default]\nthickness = {theme.get("height", 28)}\n'
 )
 
 wallpaper = theme.get("wallpaper", "")
