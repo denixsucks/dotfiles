@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+import json
+import os
+import re
+import subprocess
+import sys
+
+repo = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+theme_dir = os.path.realpath(os.path.join(repo, "themes", "current"))
+name = os.path.basename(theme_dir)
+conf = os.path.join(repo, "noctalia")
+state = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.expanduser("~/.local/state")), "hypr", f"wallpaper-{name}")
+
+
+def hexc(c):
+    return "#%02x%02x%02x" % tuple(int(round(v)) for v in c[:3])
+
+
+def mix(a, b, t):
+    return [a[i] + (b[i] - a[i]) * t for i in range(3)]
+
+
+theme = json.load(open(os.path.join(theme_dir, "theme.json")))
+c = theme["colors"]
+base = c["surface"][:3]
+light = 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2] > 140
+ink = [0, 0, 0] if light else [255, 255, 255]
+
+kitty = {}
+kpath = os.path.join(theme_dir, "kitty.conf")
+if os.path.exists(kpath):
+    for line in open(kpath):
+        m = re.match(r"^(\w+)\s+(#[0-9a-fA-F]{6})", line)
+        if m:
+            kitty[m.group(1)] = m.group(2)
+
+fg, dim, faint, accent, on = (hexc(c[k]) for k in ("fg", "dim", "faint", "accent", "onAccent"))
+surface = hexc(base)
+variant = hexc(mix(base, ink, 0.08))
+hover = hexc(mix(base, ink, 0.14))
+error = kitty.get("color1", "#ff5f6d")
+
+
+def ansi(i, fallback):
+    return kitty.get(f"color{i}", fallback)
+
+
+names = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
+palette = {
+    "mPrimary": accent,
+    "mOnPrimary": on,
+    "mSecondary": dim,
+    "mOnSecondary": surface,
+    "mTertiary": kitty.get("color5", accent),
+    "mOnTertiary": surface,
+    "mError": error,
+    "mOnError": surface,
+    "mSurface": surface,
+    "mOnSurface": fg,
+    "mSurfaceVariant": variant,
+    "mOnSurfaceVariant": dim,
+    "mOutline": faint,
+    "mShadow": "#000000",
+    "mHover": hover,
+    "mOnHover": fg,
+    "terminal": {
+        "background": kitty.get("background", surface),
+        "foreground": kitty.get("foreground", fg),
+        "cursor": kitty.get("cursor", accent),
+        "cursorText": kitty.get("cursor_text_color", surface),
+        "selectionBg": kitty.get("selection_background", accent),
+        "selectionFg": kitty.get("selection_foreground", on),
+        "normal": {n: ansi(i, fg) for i, n in enumerate(names)},
+        "bright": {n: ansi(i + 8, fg) for i, n in enumerate(names)},
+    },
+}
+
+os.makedirs(os.path.join(conf, "palettes"), exist_ok=True)
+json.dump({"dark": palette, "light": palette}, open(os.path.join(conf, "palettes", f"{name}.json"), "w"), indent=2)
+
+font = theme.get("font", "Terminess Nerd Font Propo")
+mode = "light" if light else "dark"
+open(os.path.join(conf, "active-theme.toml"), "w").write(
+    f'[shell]\nfont_family = "{font}"\n\n[theme]\nsource = "custom"\ncustom_palette = "{name}"\nmode = "{mode}"\n'
+)
+
+wallpaper = theme.get("wallpaper", "")
+if os.path.exists(state):
+    saved = open(state).read().strip()
+    if os.path.exists(saved):
+        wallpaper = saved
+
+
+def msg(*args):
+    subprocess.run(["noctalia", "msg", *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+
+
+if subprocess.run(["pgrep", "-x", "noctalia"], stdout=subprocess.DEVNULL).returncode == 0:
+    msg("config-reload")
+    msg("color-scheme-set", "custom", name)
+    msg("theme-mode-set", mode)
+    if wallpaper:
+        msg("wallpaper-set", wallpaper)
+print(f"noctalia theme: {name}")

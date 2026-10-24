@@ -25,6 +25,8 @@ if [[ "$("$REPO/bin/shell")" != noctalia ]]; then
     else
         setsid quickshell >/dev/null 2>&1 < /dev/null &
     fi
+else
+    "$REPO/bin/noctalia-theme" >/dev/null 2>&1 &
 fi
 hyprctl reload >/dev/null
 makoctl reload 2>/dev/null || true

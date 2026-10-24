@@ -1,0 +1,154 @@
+[shell]
+time_format = "{:%H:%M}"
+date_format = "%a %d %b"
+telemetry_enabled = false
+setup_wizard_enabled = false
+polkit_agent = false
+
+    [shell.screen_corners]
+    enabled = true
+    size = 16
+
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+builtin_ids = []
+community_ids = []
+
+[bar]
+order = ["default"]
+
+    [bar.default]
+    position = "bottom"
+    thickness = 30
+    margin_ends = 0
+    margin_edge = 0
+    margin_opposite_edge = 0
+    radius = 0
+    radius_top_left = 0
+    radius_top_right = 0
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    concave_edge_corners = true
+    background_opacity = 0.62
+    compositor_blur = true
+    shadow = false
+    contact_shadow = false
+    capsule = false
+    border_width = 0.0
+    padding = 10
+    widget_spacing = 4
+    start = ["launcher", "workspaces", "media"]
+    center = ["clock"]
+    end = ["tray", "cpu", "network", "volume", "keyboard_layout"]
+
+[widget.launcher]
+glyph = "cat"
+
+[widget.workspaces]
+style = "regular"
+hide_when_empty = true
+show_labels = true
+label_source = "id"
+
+[widget.clock]
+format = "{:%H:%M  %a %d}"
+
+[widget.media]
+art_size = 16.0
+max_length = 180.0
+
+[desktop_widgets]
+enabled = true
+widget_order = ["hour_dp", "minute_dp", "date_dp", "hour_hdmi", "minute_hdmi", "date_hdmi"]
+
+    [desktop_widgets.widget.hour_dp]
+    type = "clock"
+    output = "DP-1"
+    cx = 150.0
+    cy = 150.0
+    box_width = 260.0
+    box_height = 150.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.hour_dp.settings]
+        format = "{:%H}"
+        color = "primary"
+        shadow = true
+        background = false
+
+    [desktop_widgets.widget.minute_dp]
+    type = "clock"
+    output = "DP-1"
+    cx = 150.0
+    cy = 272.0
+    box_width = 260.0
+    box_height = 150.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.minute_dp.settings]
+        format = "{:%M}"
+        color = "on_surface"
+        shadow = true
+        background = false
+
+    [desktop_widgets.widget.date_dp]
+    type = "clock"
+    output = "DP-1"
+    cx = 230.0
+    cy = 362.0
+    box_width = 300.0
+    box_height = 34.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.date_dp.settings]
+        format = "{:%A, %d %B}"
+        color = "on_surface"
+        shadow = true
+        background = false
+
+    [desktop_widgets.widget.hour_hdmi]
+    type = "clock"
+    output = "HDMI-A-2"
+    cx = 150.0
+    cy = 150.0
+    box_width = 260.0
+    box_height = 150.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.hour_hdmi.settings]
+        format = "{:%H}"
+        color = "primary"
+        shadow = true
+        background = false
+
+    [desktop_widgets.widget.minute_hdmi]
+    type = "clock"
+    output = "HDMI-A-2"
+    cx = 150.0
+    cy = 272.0
+    box_width = 260.0
+    box_height = 150.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.minute_hdmi.settings]
+        format = "{:%M}"
+        color = "on_surface"
+        shadow = true
+        background = false
+
+    [desktop_widgets.widget.date_hdmi]
+    type = "clock"
+    output = "HDMI-A-2"
+    cx = 230.0
+    cy = 362.0
+    box_width = 300.0
+    box_height = 34.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.date_hdmi.settings]
+        format = "{:%A, %d %B}"
+        color = "on_surface"
+        shadow = true
+
+        background = false
