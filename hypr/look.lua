@@ -7,8 +7,8 @@ hl.config({
     animations = { enabled = true },
     dwindle    = { preserve_split = true },
     cursor = {
-        inactive_timeout  = 4,
-        hide_on_key_press = true,
+        inactive_timeout  = 0,
+        hide_on_key_press = false,
         no_warps          = true,
     },
     binds = {
