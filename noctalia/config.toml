@@ -6,7 +6,7 @@ setup_wizard_enabled = false
 polkit_agent = false
 
     [shell.screen_corners]
-    enabled = false
+    enabled = true
     size = 16
 
 [theme.templates]
@@ -28,7 +28,7 @@ order = ["default"]
     radius_top_right = 0
     radius_bottom_left = 0
     radius_bottom_right = 0
-    concave_edge_corners = false
+    concave_edge_corners = true
     background_opacity = 0.62
     compositor_blur = true
     shadow = false

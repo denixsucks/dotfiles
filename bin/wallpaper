@@ -4,77 +4,14 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 theme="$(basename "$(readlink -f "$REPO/themes/current")")"
 state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/wallpaper-$theme"
-pos="${WALLPAPER_POS:-center}"
 
-current() {
-    if [[ -f "$state" && -f "$(<"$state")" ]]; then
-        cat "$state"
-    else
-        jq -r '.wallpaper' "$REPO/themes/current/theme.json"
-    fi
-}
+if [[ $# -eq 0 ]]; then
+    if [[ -f "$state" && -f "$(<"$state")" ]]; then cat "$state"; else jq -r '.wallpaper' "$REPO/themes/current/theme.json"; fi
+    exit 0
+fi
 
-apply() {
-    for _ in $(seq 1 50); do
-        awww query >/dev/null 2>&1 && break
-        sleep 0.1
-    done
-    awww img "$1" \
-        --transition-type grow \
-        --transition-pos "$pos" \
-        --transition-duration 1.1 \
-        --transition-fps 144 \
-        --transition-bezier .3,0,.2,1
-}
-
-list() {
-    python3 -I - "${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}" "${XDG_CACHE_HOME:-$HOME/.cache}/hypr/wallpapers.json" <<'PY'
-import json, os, sys
-import warnings
-from PIL import Image
-warnings.filterwarnings("ignore")
-Image.MAX_IMAGE_PIXELS = None
-folder, cache_path = sys.argv[1], sys.argv[2]
-try:
-    cache = json.load(open(cache_path))
-except Exception:
-    cache = {}
-fresh = {}
-for name in sorted(os.listdir(folder), key=str.lower):
-    if not name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-        continue
-    path = os.path.join(folder, name)
-    mtime = os.path.getmtime(path)
-    entry = cache.get(path)
-    if not entry or entry[0] != mtime:
-        try:
-            with Image.open(path) as im:
-                entry = [mtime, im.size[0], im.size[1]]
-        except Exception:
-            continue
-    fresh[path] = entry
-    if entry[1] >= 1920 and entry[2] >= 1080 and entry[1] >= entry[2]:
-        print(path)
-os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-json.dump(fresh, open(cache_path, "w"))
-PY
-}
-
-case "${1:-}" in
-    --list)
-        list
-        ;;
-    "")
-        current
-        ;;
-    --restore)
-        apply "$(current)"
-        ;;
-    *)
-        path="$(readlink -f "$1")"
-        [[ -f "$path" ]] || { echo "no such file: $1" >&2; exit 1; }
-        mkdir -p "$(dirname "$state")"
-        echo "$path" > "$state"
-        apply "$path"
-        ;;
-esac
+path="$(readlink -f "$1")"
+[[ -f "$path" ]] || { echo "no such file: $1" >&2; exit 1; }
+mkdir -p "$(dirname "$state")"
+echo "$path" > "$state"
+noctalia msg wallpaper-set "$path"
