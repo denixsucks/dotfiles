@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/shell"
+
+current() { cat "$state" 2>/dev/null || echo quickshell; }
+start() { setsid "$@" >/dev/null 2>&1 < /dev/null & }
+
+case "${1:-}" in
+    "") current; exit 0 ;;
+    noctalia|quickshell) ;;
+    *) echo "usage: shell [noctalia|quickshell]" >&2; exit 1 ;;
+esac
+
+mkdir -p "$(dirname "$state")"
+echo "$1" > "$state"
+
+if [[ "$1" == noctalia ]]; then
+    pkill -x quickshell 2>/dev/null || true
+    pkill -x mako 2>/dev/null || true
+    pkill -x awww-daemon 2>/dev/null || true
+    pgrep -x noctalia >/dev/null || start noctalia
+else
+    pkill -x noctalia 2>/dev/null || true
+    sleep 0.5
+    pgrep -x awww-daemon >/dev/null || start awww-daemon
+    pgrep -x mako >/dev/null || start mako
+    pgrep -x quickshell >/dev/null || start quickshell
+    "$REPO/bin/wallpaper" --restore >/dev/null 2>&1 &
+fi
+echo "shell: $1"

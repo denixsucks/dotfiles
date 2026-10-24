@@ -18,11 +18,13 @@ export WALLPAPER_POS="${2:-center}"
 
 ln -sfn "$name" "$THEMES/current"
 
-"$REPO/bin/wallpaper" --restore >/dev/null 2>&1 &
-if pgrep -x quickshell >/dev/null; then
-    qs ipc call theme reload >/dev/null 2>&1 || true
-else
-    setsid quickshell >/dev/null 2>&1 < /dev/null &
+if [[ "$("$REPO/bin/shell")" != noctalia ]]; then
+    "$REPO/bin/wallpaper" --restore >/dev/null 2>&1 &
+    if pgrep -x quickshell >/dev/null; then
+        qs ipc call theme reload >/dev/null 2>&1 || true
+    else
+        setsid quickshell >/dev/null 2>&1 < /dev/null &
+    fi
 fi
 hyprctl reload >/dev/null
 makoctl reload 2>/dev/null || true
