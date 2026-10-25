@@ -178,8 +178,8 @@ bind(mod .. " + SHIFT + Q",         confirm("Log out?", "hyprctl dispatch 'hl.ds
 bind(mod .. " + SHIFT + X",         confirm("Shut down?", "systemctl poweroff"))
 bind(mod .. " + SHIFT + BackSpace", confirm("Reboot?", "systemctl reboot"))
 
-bind("Print",         d.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot region"))
-bind("SHIFT + Print", d.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot full"))
+bind("Print",         d.exec_cmd("noctalia msg screenshot-region"))
+bind("SHIFT + Print", d.exec_cmd("noctalia msg screenshot-fullscreen"))
 
 bind("XF86AudioRaiseVolume", d.exec_cmd("noctalia msg volume-up"), { locked = true, repeating = true })
 bind("XF86AudioLowerVolume", d.exec_cmd("noctalia msg volume-down"), { locked = true, repeating = true })

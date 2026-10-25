@@ -11,7 +11,10 @@ Super+V                 clipboard history
 Super+Esc               control center
 Super+,                 Noctalia settings
 Alt+Tab                 window switcher
-Print / Shift+Print     screenshot region / full (saved + copied)
+Print / Shift+Print     screenshot region / full (Noctalia)
+Alt+Z                   GPU Screen Recorder overlay
+Alt+F10                 save replay
+Alt+F6                  start / stop recording
 ── windows ──────────────────────────────────
 Super+←↓↑→ / Super+H,L  focus
 Super+Shift+← / →       send window to left / right screen
