@@ -39,7 +39,7 @@ order = ["default"]
     widget_spacing = 4
     start = ["launcher", "workspaces", "media"]
     center = ["clock"]
-    end = ["monitors", "tray", "cpu", "network", "volume", "keyboard_layout"]
+    end = ["zerotier", "monitors", "tray", "cpu", "network", "volume", "keyboard_layout"]
 
 [widget.launcher]
 glyph = "cat"
@@ -47,6 +47,12 @@ glyph = "cat"
     [widget.launcher.actions]
     left = "panel-toggle control-center home"
     right = "panel-toggle launcher"
+
+[widget.zerotier]
+type = "denix/zerotier:status"
+
+    [widget.zerotier.actions]
+    right = "plugin denix/zerotier:status all toggle"
 
 [widget.monitors]
 type = "custom_button"
