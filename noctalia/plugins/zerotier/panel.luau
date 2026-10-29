@@ -24,13 +24,25 @@ local function leave(id)
   noctalia.runAsync({ "zerotier-cli", "leave", id }, function() refresh() end)
 end
 
-function onPower(value)
-  status = value and "turning on..." or "turning off..."
-  render()
-  if value then
-    zt.turnOn(refresh)
+local busy = false
+
+function onPower(_value)
+  if busy then
+    return
+  end
+  busy = true
+  local done = function()
+    busy = false
+    refresh()
+  end
+  if #networks > 0 then
+    status = "turning off..."
+    render()
+    zt.turnOff(networks, done)
   else
-    zt.turnOff(networks, refresh)
+    status = "turning on..."
+    render()
+    zt.turnOn(done)
   end
 end
 

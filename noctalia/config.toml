@@ -52,7 +52,7 @@ glyph = "cat"
 type = "denix/zerotier:status"
 
     [widget.zerotier.actions]
-    right = "plugin denix/zerotier:status all toggle"
+    right = "plugin denix/zerotier:status focused toggle"
 
 [widget.monitors]
 type = "custom_button"

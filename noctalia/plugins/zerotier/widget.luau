@@ -29,8 +29,14 @@ function onClick()
   noctalia.togglePanel("denix/zerotier:panel")
 end
 
+local busy = false
+
 function onIpc(event, _payload)
-  if event == "toggle" then
-    zt.toggle(function() zt.fetch(render) end)
+  if event == "toggle" and not busy then
+    busy = true
+    zt.toggle(function()
+      busy = false
+      zt.fetch(render)
+    end)
   end
 end
