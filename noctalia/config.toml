@@ -19,7 +19,7 @@ community_ids = []
 order = ["default"]
 
     [bar.default]
-    position = "bottom"
+    position = "top"
     margin_ends = 0
     margin_edge = 0
     margin_opposite_edge = 0
@@ -44,6 +44,10 @@ order = ["default"]
 [widget.launcher]
 glyph = "cat"
 
+    [widget.launcher.actions]
+    left = "panel-toggle control-center home"
+    right = "panel-toggle launcher"
+
 [widget.workspaces]
 style = "regular"
 hide_when_empty = true
@@ -59,7 +63,7 @@ max_length = 180.0
 
 [desktop_widgets]
 enabled = true
-widget_order = ["hour_dp", "minute_dp", "date_dp", "hour_hdmi", "minute_hdmi", "date_hdmi"]
+widget_order = ["hour_dp", "minute_dp", "date_dp", "music_dp", "hour_hdmi", "minute_hdmi", "date_hdmi", "music_hdmi"]
 
     [desktop_widgets.widget.hour_dp]
     type = "clock"
@@ -151,3 +155,37 @@ widget_order = ["hour_dp", "minute_dp", "date_dp", "hour_hdmi", "minute_hdmi", "
         shadow = true
 
         background = false
+
+    [desktop_widgets.widget.music_dp]
+    type = "media_player"
+    output = "DP-1"
+    cx = 1715.0
+    cy = 1015.0
+    box_width = 360.0
+    box_height = 84.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.music_dp.settings]
+        layout = "horizontal"
+        hide_when_no_media = true
+        audio_visualizer = false
+        album_art_background = false
+        background = false
+        shadow = true
+
+    [desktop_widgets.widget.music_hdmi]
+    type = "media_player"
+    output = "HDMI-A-2"
+    cx = 1715.0
+    cy = 1015.0
+    box_width = 360.0
+    box_height = 84.0
+    rotation = 0.0
+
+        [desktop_widgets.widget.music_hdmi.settings]
+        layout = "horizontal"
+        hide_when_no_media = true
+        audio_visualizer = false
+        album_art_background = false
+        background = false
+        shadow = true
