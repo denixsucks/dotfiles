@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/monitors"
+current="$(cat "$state" 2>/dev/null || echo dual)"
+mode="${1:-toggle}"
+
+case "$mode" in
+    "") ;;
+    status) echo "$current"; exit 0 ;;
+    toggle) [[ "$current" == dual ]] && mode=single || mode=dual ;;
+    single|dual) ;;
+    *) echo "usage: monitors [single|dual|toggle|status]" >&2; exit 1 ;;
+esac
+
+mkdir -p "$(dirname "$state")"
+echo "$mode" > "$state"
+
+if [[ "$mode" == single ]]; then
+    hyprctl clients -j | jq -r '.[] | select(.workspace.id >= 1 and .workspace.id <= 10) | "\(.address) \(.workspace.id)"' |
+        while read -r address id; do
+            hyprctl eval "hl.dispatch(hl.dsp.window.move({ workspace = $((id + 10)), follow = false, window = 'address:$address' }))" >/dev/null
+        done
+    hyprctl reload >/dev/null
+    notify-send -a monitors "Single monitor" "DisplayPort is off; everything is on the LG"
+else
+    hyprctl reload >/dev/null
+    sleep 1
+    hyprctl eval 'goto_tag_global(1)' >/dev/null
+    notify-send -a monitors "Dual monitors" "DisplayPort is back"
+fi
+echo "monitors: $mode"
