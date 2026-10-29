@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 import json
 import os
+import re
 import subprocess
 import sys
+from pathlib import Path
 
-STATE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.expanduser("~/.local/state")), "hypr", "monitors")
-OFFSETS = {"DP-1": 0, "HDMI-A-2": 10}
-DEFAULTS = {"DP-1": (0, 0), "HDMI-A-2": (1920, 0)}
+REPO = Path(__file__).resolve().parent.parent
+STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "hypr" / "monitors"
+SCREEN = re.compile(r'name\s*=\s*"([^"]+)".*?position\s*=\s*"(-?\d+)x(-?\d+)".*?tags\s*=\s*(\d+)')
 
 
 def run(*cmd):
@@ -17,99 +19,107 @@ def hypr(expr):
     run("hyprctl", "eval", expr)
 
 
+def screens():
+    found = {}
+    for line in (REPO / "hypr" / "screens.lua").read_text().splitlines():
+        m = SCREEN.search(line)
+        if m:
+            found[m[1]] = {"x": int(m[2]), "y": int(m[3]), "tags": int(m[4])}
+    return found
+
+
 def outputs():
     return json.loads(run("hyprctl", "monitors", "all", "-j") or "[]")
 
 
-def read():
+def read(defaults, monitors):
     layout = {}
-    try:
-        lines = open(STATE).read().split("\n")
-    except OSError:
-        lines = []
-    for line in lines:
-        parts = line.split()
-        if len(parts) == 4:
-            layout[parts[0]] = {"on": parts[1] == "1", "x": int(parts[2]), "y": int(parts[3])}
-        elif line.strip() == "single":
-            layout["DP-1"] = {"on": False, "x": 0, "y": 0}
-    for m in outputs():
+    if STATE.exists():
+        for line in STATE.read_text().splitlines():
+            parts = line.split()
+            if len(parts) == 4:
+                layout[parts[0]] = {"on": parts[1] == "1", "x": int(parts[2]), "y": int(parts[3])}
+    for m in monitors:
         if m["name"] not in layout:
-            x, y = DEFAULTS.get(m["name"], (m["x"], m["y"]))
-            layout[m["name"]] = {"on": not m.get("disabled", False), "x": x, "y": y}
+            base = defaults.get(m["name"], {"x": m["x"], "y": m["y"]})
+            layout[m["name"]] = {"on": not m.get("disabled", False), "x": base["x"], "y": base["y"]}
     return layout
 
 
 def write(layout):
-    os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    with open(STATE, "w") as f:
-        for name, v in sorted(layout.items()):
-            f.write(f"{name} {1 if v['on'] else 0} {v['x']} {v['y']}\n")
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text("".join(f"{name} {int(v['on'])} {v['x']} {v['y']}\n" for name, v in sorted(layout.items())))
 
 
-def apply(new):
-    old = read()
-    if not any(v["on"] for v in new.values()):
-        print("refusing to turn every monitor off", file=sys.stderr)
-        sys.exit(1)
+def move_windows(old, new, tags):
     target = next((n for n, v in sorted(new.items(), key=lambda kv: kv[1]["x"]) if v["on"]), None)
+    if target not in tags:
+        return
+    clients = None
     for name, v in new.items():
-        if not v["on"] and old.get(name, {}).get("on", True) and name in OFFSETS and target in OFFSETS:
-            base, dest = OFFSETS[name], OFFSETS[target]
-            for c in json.loads(run("hyprctl", "clients", "-j") or "[]"):
-                wid = c["workspace"]["id"]
-                if base < wid <= base + 10:
-                    hypr(f"hl.dispatch(hl.dsp.window.move({{ workspace = {wid - base + dest}, follow = false, window = 'address:{c['address']}' }}))")
+        if v["on"] or not old.get(name, {}).get("on", True) or name not in tags:
+            continue
+        clients = clients if clients is not None else json.loads(run("hyprctl", "clients", "-j") or "[]")
+        base, dest = tags[name], tags[target]
+        for c in clients:
+            wid = c["workspace"]["id"]
+            if base < wid <= base + 10:
+                hypr(f"hl.dispatch(hl.dsp.window.move({{ workspace = {wid - base + dest}, follow = false, window = 'address:{c['address']}' }}))")
+
+
+def apply(old, new, tags):
+    if not any(v["on"] for v in new.values()):
+        sys.exit("refusing to turn every monitor off")
+    move_windows(old, new, tags)
     active = json.loads(run("hyprctl", "activeworkspace", "-j") or "{}").get("id", 1)
     write(new)
     run("hyprctl", "reload")
     hypr(f"goto_tag_global({(active - 1) % 10 + 1})")
     on = [n for n, v in new.items() if v["on"]]
     off = [n for n, v in new.items() if not v["on"]]
-    body = "on: " + ", ".join(on) + (("   off: " + ", ".join(off)) if off else "")
-    run("notify-send", "-a", "monitors", "Monitor layout", body)
+    run("notify-send", "-a", "monitors", "Monitor layout", "on: " + ", ".join(on) + (f"   off: {', '.join(off)}" if off else ""))
 
 
-def describe():
-    layout = read()
-    result = []
-    for m in outputs():
-        v = layout.get(m["name"], {"on": True, "x": m["x"], "y": m["y"]})
-        result.append({
+def describe(layout, monitors):
+    print(json.dumps([
+        {
             "name": m["name"],
             "desc": f"{m.get('make', '')} {m.get('model', '')}".strip(),
             "w": m.get("width") or 1920,
             "h": m.get("height") or 1080,
-            "x": v["x"],
-            "y": v["y"],
-            "on": v["on"],
-        })
-    print(json.dumps(result))
+            "x": layout[m["name"]]["x"],
+            "y": layout[m["name"]]["y"],
+            "on": layout[m["name"]]["on"],
+        }
+        for m in monitors
+    ]))
 
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "toggle"
-    layout = read()
+    defaults = screens()
+    tags = {name: s["tags"] for name, s in defaults.items()}
+    monitors = outputs()
+    layout = read(defaults, monitors)
+    first = next(iter(defaults), None)
+
     if cmd == "json":
-        describe()
+        describe(layout, monitors)
     elif cmd == "status":
-        dp = layout.get("DP-1", {"on": True})
-        print("dual" if dp["on"] else "single")
+        print("dual" if all(v["on"] for v in layout.values()) else "single")
     elif cmd == "set":
-        new = dict(layout)
+        new = {name: dict(v) for name, v in layout.items()}
         for arg in sys.argv[2:]:
             name, on, x, y = arg.split(":")
             new[name] = {"on": on == "1", "x": int(x), "y": int(y)}
-        apply(new)
-    elif cmd in ("toggle", "single", "dual"):
-        dp = dict(layout.get("DP-1", {"on": True, "x": 0, "y": 0}))
-        dp["on"] = (not dp["on"]) if cmd == "toggle" else cmd == "dual"
-        new = dict(layout)
-        new["DP-1"] = dp
-        apply(new)
+        apply(layout, new, tags)
+    elif cmd in ("toggle", "single", "dual") and first in layout:
+        new = {name: dict(v) for name, v in layout.items()}
+        new[first]["on"] = (not new[first]["on"]) if cmd == "toggle" else cmd == "dual"
+        apply(layout, new, tags)
     else:
-        print("usage: monitors [toggle|single|dual|status|json|set NAME:ON:X:Y...]", file=sys.stderr)
-        sys.exit(1)
+        sys.exit("usage: monitors [toggle|single|dual|status|json|set NAME:ON:X:Y...]")
 
 
-main()
+if __name__ == "__main__":
+    main()
