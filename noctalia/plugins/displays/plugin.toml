@@ -1,0 +1,18 @@
+id = "denix/displays"
+name = "Displays"
+version = "1.0.0"
+plugin_api = 9
+author = "denix"
+license = "MIT"
+icon = "device-desktop"
+description = "Drag monitors into order and click one to turn it on or off."
+dependencies = []
+tags = ["monitors"]
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 560
+height = 360
+placement = "floating"
+position = "center"

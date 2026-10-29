@@ -54,7 +54,7 @@ glyph = "device-desktop"
 tooltip = "Displays (right-click: single / dual)"
 
     [widget.monitors.actions]
-    left = "exec ~/.local/bin/monitors ui"
+    left = "panel-toggle denix/displays:panel"
     right = "exec ~/.local/bin/monitors toggle"
 
 [widget.workspaces]

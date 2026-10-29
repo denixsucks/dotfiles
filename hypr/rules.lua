@@ -53,4 +53,3 @@ hl.layer_rule({
     blur = true,
     blur_popups = true,
 })
-hl.layer_rule({ name = "monitors-ui", match = { namespace = "^monitors-ui$" }, blur = true, ignore_alpha = 0.05 })
