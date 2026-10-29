@@ -51,10 +51,11 @@ glyph = "cat"
 [widget.monitors]
 type = "custom_button"
 glyph = "device-desktop"
-tooltip = "Single / dual monitor"
+tooltip = "Displays (right-click: single / dual)"
 
     [widget.monitors.actions]
-    left = "exec ~/.local/bin/monitors toggle"
+    left = "exec ~/.local/bin/monitors ui"
+    right = "exec ~/.local/bin/monitors toggle"
 
 [widget.workspaces]
 style = "regular"

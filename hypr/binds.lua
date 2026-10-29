@@ -98,15 +98,54 @@ bind(mod .. " + CTRL + space",    d.window.float({ action = "toggle" }))
 bind(mod .. " + SHIFT + P",       d.window.pin({ action = "toggle" }))
 bind(mod .. " + C",               d.window.center())
 bind(mod .. " + U",               d.focus({ urgent_or_last = true }))
-bind(mod .. " + O",               d.window.move({ monitor = "+1" }))
-bind(mod .. " + SHIFT + O",       d.workspace.swap_monitors({ monitor1 = "DP-1", monitor2 = "HDMI-A-2" }))
+local function screens()
+    local list = hl.get_monitors()
+    table.sort(list, function(a, b) return a.position.x < b.position.x end)
+    return list
+end
+
+local function neighbour(step, wrap)
+    local list = screens()
+    if #list < 2 then
+        return nil
+    end
+    local active = hl.get_active_monitor()
+    for i, m in ipairs(list) do
+        if m.name == active.name then
+            local index = i + step
+            if wrap then
+                index = (index - 1) % #list + 1
+            end
+            return list[index] and list[index].name or nil
+        end
+    end
+end
+
+local function send(step, wrap)
+    return function()
+        local name = neighbour(step, wrap)
+        if name then
+            hl.dispatch(d.window.move({ monitor = name }))
+        end
+    end
+end
+
+local function swap()
+    local list = screens()
+    if #list == 2 then
+        hl.dispatch(d.workspace.swap_monitors({ monitor1 = list[1].name, monitor2 = list[2].name }))
+    end
+end
+
+bind(mod .. " + O",               send(1, true))
+bind(mod .. " + SHIFT + O",       swap)
 
 local dirs = { left = "left", right = "right", up = "up", down = "down", H = "left", L = "right" }
 for key, dir in pairs(dirs) do
     bind(mod .. " + " .. key, d.focus({ direction = dir }))
 end
-bind(mod .. " + SHIFT + left",  d.window.move({ monitor = "DP-1" }))
-bind(mod .. " + SHIFT + right", d.window.move({ monitor = "HDMI-A-2" }))
+bind(mod .. " + SHIFT + left",  send(-1))
+bind(mod .. " + SHIFT + right", send(1))
 bind(mod .. " + SHIFT + up",    d.window.swap({ direction = "up" }))
 bind(mod .. " + SHIFT + down",  d.window.swap({ direction = "down" }))
 
