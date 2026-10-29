@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$HOME/Games/NightwatchCoop"
+export WINEPREFIX="$root/prefix"
+export PROTONPATH="${PROTONPATH:-$HOME/.local/share/Steam/compatibilitytools.d/GE-Proton11-5-x86_64}"
+export GAMEID="umu-nightwatch-coop"
+
+cd "$root/app/NightwatchCoop"
+exec umu-run "./Nightwatch Co-op.exe" "$@"

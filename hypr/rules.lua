@@ -53,3 +53,4 @@ hl.layer_rule({
     blur = true,
     blur_popups = true,
 })
+hl.window_rule({ name = "nightwatch-launcher", match = { class = "^steam_app_0$", title = "^(Nightwatch Co-op|Setup guide)$" }, float = true, center = true })
