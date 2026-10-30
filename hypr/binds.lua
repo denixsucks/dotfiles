@@ -211,6 +211,8 @@ bind(mod .. " + SHIFT + Q",         confirm("Log out?", "hyprctl dispatch 'hl.ds
 bind(mod .. " + SHIFT + X",         confirm("Shut down?", "systemctl poweroff"))
 bind(mod .. " + SHIFT + BackSpace", confirm("Reboot?", "systemctl reboot"))
 
+bind("XF86AudioRaiseVolume", d.exec_cmd(noctalia .. "volume-up"), { locked = true, repeating = true })
+bind("XF86AudioLowerVolume", d.exec_cmd(noctalia .. "volume-down"), { locked = true, repeating = true })
 bind("XF86AudioMute",        d.exec_cmd(noctalia .. "volume-mute"), { locked = true })
 bind("XF86AudioPlay",        d.exec_cmd(noctalia .. "media toggle"), { locked = true })
 bind("XF86AudioPause",       d.exec_cmd(noctalia .. "media toggle"), { locked = true })
