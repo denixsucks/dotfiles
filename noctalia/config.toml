@@ -39,7 +39,7 @@ order = ["default"]
     widget_spacing = 4
     start = ["launcher", "workspaces", "media"]
     center = ["clock"]
-    end = ["zerotier", "monitors", "tray", "cpu", "network", "volume", "keyboard_layout"]
+    end = ["tray", "cpu", "network", "volume", "keyboard_layout"]
 
 [widget.launcher]
 glyph = "cat"
@@ -204,3 +204,23 @@ widget_order = ["hour_dp", "minute_dp", "date_dp", "music_dp", "hour_hdmi", "min
         album_art_background = false
         background = false
         shadow = true
+
+[control_center]
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "denix/zerotier:shortcut"
+
+[[control_center.shortcuts]]
+type = "denix/displays:shortcut"

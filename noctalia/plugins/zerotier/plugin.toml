@@ -20,3 +20,7 @@ width = 480
 height = 420
 placement = "attached"
 dismiss_on_outside_click = false
+
+[[shortcut]]
+id = "shortcut"
+entry = "shortcut.luau"
