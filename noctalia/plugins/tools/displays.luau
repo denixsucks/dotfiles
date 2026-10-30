@@ -1,4 +1,6 @@
 --!nonstrict
+local M = {}
+local render
 local DRAG = "display"
 local monitors = {}
 local status = "loading..."
@@ -55,7 +57,7 @@ local function toggle(i)
   render()
 end
 
-function onDropped(payload, value)
+function M.onDropped(payload, value)
   local from = indexOf(payload)
   local to = tonumber(value)
   if from == nil or to == nil then
@@ -131,7 +133,7 @@ local function card(i, m)
   })
 end
 
-function render()
+function M.view()
   local row = {}
   for i, m in ipairs(monitors) do
     table.insert(row, gap(i))
@@ -139,24 +141,21 @@ function render()
   end
   table.insert(row, gap(#monitors + 1))
 
-  panel.render(ui.column({ flexGrow = 1, gap = 14 }, {
-    ui.row({ align = "center", gap = 8 }, {
-      ui.glyph({ name = "device-desktop", size = 18, color = "primary" }),
-      ui.label({ text = "Displays", fontSize = 16, fontWeight = "bold", color = "on_surface", flexGrow = 1 }),
-      ui.button({ glyph = "close", onClick = function() panel.close() end }),
-    }),
+  return ui.column({ flexGrow = 1, gap = 14 }, {
     ui.row({ gap = 4, align = "stretch", justify = "center", flexGrow = 1 }, row),
     ui.label({ text = status, fontSize = 12, color = "on_surface_variant", textAlign = "center" }),
     ui.row({ gap = 8, justify = "end" }, {
       ui.button({ text = "Cancel", onClick = function() panel.close() end }),
       ui.button({ text = "Apply", variant = "primary", onClick = apply }),
     }),
-  }))
+  })
 end
 
-function onOpen(_context)
+function M.open(rerender)
+  render = rerender
   monitors = {}
   status = "loading..."
-  render()
   load()
 end
+
+return M

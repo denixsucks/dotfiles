@@ -1,6 +1,9 @@
 --!nonstrict
 local zt = require("./zerotier.luau")
 
+local M = {}
+local render
+
 local node = nil
 local networks = {}
 local status = "loading..."
@@ -26,7 +29,7 @@ end
 
 local busy = false
 
-function onPower(_value)
+function M.onPower()
   if busy then
     return
   end
@@ -46,7 +49,7 @@ function onPower(_value)
   end
 end
 
-function onJoin(value)
+function M.onJoin(value)
   local id = string.lower(string.gsub(value or "", "%s", ""))
   if not string.match(id, "^%x+$") or #id ~= 16 then
     status = "a network ID is 16 characters (0-9, a-f)"
@@ -90,7 +93,7 @@ local function networkCard(net)
   })
 end
 
-function render()
+function M.view()
   local list = {}
   for _, net in ipairs(networks) do
     table.insert(list, networkCard(net))
@@ -99,26 +102,24 @@ function render()
     table.insert(list, ui.label({ text = #zt.saved() > 0 and "off - flip the switch to reconnect" or "not in any network yet", color = "on_surface_variant" }))
   end
 
-  panel.render(ui.column({ flexGrow = 1, gap = 12 }, {
+  return ui.column({ flexGrow = 1, gap = 12 }, {
     ui.row({ align = "center", gap = 8 }, {
-      ui.glyph({ name = "world", size = 18, color = "primary" }),
-      ui.label({ text = "ZeroTier", fontSize = 16, fontWeight = "bold", color = "on_surface", flexGrow = 1 }),
-      ui.label({ text = #networks > 0 and "on" or "off", color = #networks > 0 and "primary" or "on_surface_variant" }),
-      ui.toggle({ checked = #networks > 0, onChange = "onPower" }),
-      ui.button({ glyph = "refresh", tooltip = "refresh", onClick = function() refresh() end }),
-      ui.button({ glyph = "close", onClick = function() panel.close() end }),
-    }),
-    ui.row({ gap = 8, align = "center" }, {
       ui.label({ text = node and ("this device: " .. node.address .. (node.online and "  ·  online" or "  ·  offline")) or "", color = "on_surface_variant", flexGrow = 1 }),
       node and ui.button({ text = "copy ID", glyph = "copy", onClick = function() copy(node.address, "device ID") end }) or ui.spacer({}),
+      ui.button({ glyph = "refresh", tooltip = "refresh", onClick = function() refresh() end }),
+      ui.label({ text = #networks > 0 and "on" or "off", color = #networks > 0 and "primary" or "on_surface_variant" }),
+      ui.toggle({ checked = #networks > 0, onChange = "onPower" }),
     }),
     ui.scroll({ flexGrow = 1 }, { ui.column({ gap = 8 }, list) }),
     ui.input({ key = "join", placeholder = "network ID to join, then Enter", onSubmit = "onJoin" }),
     ui.label({ text = status, fontSize = 12, color = "on_surface_variant" }),
-  }))
+  })
 end
 
-function onOpen(_context)
-  render()
+function M.open(rerender)
+  render = rerender
+  status = "loading..."
   refresh()
 end
+
+return M

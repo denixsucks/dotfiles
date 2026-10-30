@@ -1,0 +1,26 @@
+id = "denix/tools"
+name = "Tools"
+version = "1.0.0"
+plugin_api = 9
+author = "denix"
+license = "MIT"
+icon = "tool"
+description = "ZeroTier and monitor arrangement in one panel."
+dependencies = ["zerotier-one"]
+tags = ["network", "vpn", "monitors"]
+
+[[widget]]
+id = "zerotier"
+entry = "widget.luau"
+
+[[shortcut]]
+id = "shortcut"
+entry = "shortcut.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 580
+height = 480
+placement = "attached"
+dismiss_on_outside_click = false

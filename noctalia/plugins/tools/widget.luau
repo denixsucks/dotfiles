@@ -26,7 +26,7 @@ function update()
 end
 
 function onClick()
-  noctalia.togglePanel("denix/zerotier:panel")
+  noctalia.togglePanel("denix/tools:panel")
 end
 
 local busy = false

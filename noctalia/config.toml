@@ -49,10 +49,10 @@ glyph = "cat"
     right = "panel-toggle launcher"
 
 [widget.zerotier]
-type = "denix/zerotier:status"
+type = "denix/tools:zerotier"
 
     [widget.zerotier.actions]
-    right = "plugin denix/zerotier:status focused toggle"
+    right = "plugin denix/tools:zerotier focused toggle"
 
 [widget.monitors]
 type = "custom_button"
@@ -60,7 +60,7 @@ glyph = "device-desktop"
 tooltip = "Displays (right-click: single / dual)"
 
     [widget.monitors.actions]
-    left = "panel-toggle denix/displays:panel"
+    left = "panel-toggle denix/tools:panel"
     right = "exec ~/.local/bin/monitors toggle"
 
 [widget.workspaces]
@@ -214,13 +214,13 @@ type = "wifi"
 type = "bluetooth"
 
 [[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
 type = "nightlight"
 
 [[control_center.shortcuts]]
 type = "notification"
 
 [[control_center.shortcuts]]
-type = "denix/zerotier:shortcut"
-
-[[control_center.shortcuts]]
-type = "denix/displays:shortcut"
+type = "denix/tools:shortcut"
