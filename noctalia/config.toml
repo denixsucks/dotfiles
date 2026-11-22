@@ -5,8 +5,6 @@ telemetry_enabled = false
 setup_wizard_enabled = false
 polkit_agent = false
 
-    # [shell.screen_corners] comes from bin/noctalia-theme (active-theme.toml)
-
 [theme.templates]
 enable_builtin_templates = false
 enable_community_templates = false
@@ -15,8 +13,6 @@ community_ids = []
 
 [bar]
 order = ["default"]
-
-    # [bar.default] look and layout come from bin/noctalia-theme (active-theme.toml)
 
 [widget.launcher]
 glyph = "cat"

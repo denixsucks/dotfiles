@@ -1,4 +1,3 @@
--- minimal: thin borders, roomy gaps, soft shadows, light blur.
 return {
     active    = "rgba(e93a9acc)",
     inactive  = "rgba(ffffff14)",

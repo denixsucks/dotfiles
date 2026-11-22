@@ -13,8 +13,6 @@ sed -i \
     -e 's|^shell = .*|shell = false|' \
     "$C"
 
-# Look: matches the `minimal` theme (near-black, off-white, pink accent).
-# Colours are 0xSSRRGGBB; SS=01 is bold. The console font can't be changed here.
 sed -i \
     -e 's|^animation = .*|animation = none|' \
     -e 's|^bg = .*|bg = 0x00141416|' \

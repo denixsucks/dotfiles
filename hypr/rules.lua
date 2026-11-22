@@ -54,11 +54,6 @@ hl.layer_rule({
 })
 hl.window_rule({ name = "nightwatch-launcher", match = { class = "^steam_app_0$", title = "^(Nightwatch Co-op|Setup guide)$" }, float = true, center = true })
 
--- Unity Editor (XWayland). Menus, dropdowns, context menus and dragged-out tabs
--- open as their own windows titled exactly "Unity"; the editor itself is
--- "<project> - <scene> - ... - Unity <version>". Keep the pop-ups floating
--- exactly where Unity puts them, with no animation, border or shadow, so menus
--- appear at once and stay attached to the cursor.
 hl.window_rule({
     name  = "unity-popups",
     match = { class = "^Unity$", title = "^Unity$" },

@@ -8,7 +8,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 CONF = REPO / "noctalia"
 STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "hypr"
-# Bar look used by themes that don't set their own "bar" in theme.json.
 BAR_DEFAULTS = {
     "position": "top",
     "margin_ends": 0,
@@ -120,9 +119,6 @@ def main():
 
     (CONF / "palettes").mkdir(parents=True, exist_ok=True)
     (CONF / "palettes" / f"{name}.json").write_text(json.dumps({"dark": roles, "light": roles}, indent=2))
-    # Optional per-theme overrides in theme.json: "bar" (keys of [bar.default])
-    # and "screen_corners" (bool). config.toml must not set these keys: it
-    # wins over active-theme.toml.
     bar = {"thickness": theme.get("height", 28), **BAR_DEFAULTS, **theme.get("bar", {})}
     text = (
         f'[shell]\nfont_family = "{theme.get("font", "Terminess Nerd Font Propo")}"\n\n'
