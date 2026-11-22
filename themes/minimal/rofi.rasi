@@ -1,0 +1,72 @@
+* {
+    font: "Terminess Nerd Font Propo 14";
+    bg: #141416;
+    bg-alt: #1e1e22;
+    fg: #dfdfdf;
+    dim: #8b8b8b;
+    accent: #e93a9a;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 760px;
+    background-color: rgba(20, 20, 22, 0.45);
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03), rgba(20, 20, 22, 0.25));
+    border: 2px;
+    border-color: @accent;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    spacing: 10px;
+    padding: 6px 8px;
+    margin: 0 0 10px 0;
+    border: 1px;
+    border-color: rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "";
+    cursor: text;
+}
+
+listview {
+    lines: 12;
+    scrollbar: false;
+    spacing: 2px;
+}
+
+element {
+    padding: 4px 6px;
+    spacing: 8px;
+    border-radius: 4px;
+}
+
+element normal.normal, element alternate.normal, element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: rgba(233, 58, 154, 0.22);
+    border: 1px;
+    border-color: rgba(233, 58, 154, 0.6);
+    text-color: #ffffff;
+}
+
+element-icon {
+    size: 18px;
+}
+
+element-text {
+    text-color: inherit;
+}

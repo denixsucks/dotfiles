@@ -29,10 +29,6 @@ hl.config({
     },
 })
 
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
-hl.window_rule({ name = "solo-tiled", match = { float = false, workspace = "w[tv1]" }, border_size = 0, rounding = 0 })
-hl.window_rule({ name = "solo-full",  match = { float = false, workspace = "f[1]" },   border_size = 0, rounding = 0 })
 
 for _, screen in ipairs(require("screens")) do
     for i = 1, 10 do
@@ -66,6 +62,14 @@ local function merge(base, extra)
 end
 
 local theme = dofile(os.getenv("HOME") .. "/.config/hypr/theme/hypr.lua")
+
+-- A lone window fills the screen edge to edge, unless the theme keeps gaps.
+if not theme.keep_gaps then
+    hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+    hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+    hl.window_rule({ name = "solo-tiled", match = { float = false, workspace = "w[tv1]" }, border_size = 0, rounding = 0 })
+    hl.window_rule({ name = "solo-full",  match = { float = false, workspace = "f[1]" },   border_size = 0, rounding = 0 })
+end
 
 hl.config(merge({
     general = {

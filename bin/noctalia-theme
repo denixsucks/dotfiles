@@ -8,6 +8,30 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 CONF = REPO / "noctalia"
 STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "hypr"
+# Bar look used by themes that don't set their own "bar" in theme.json.
+BAR_DEFAULTS = {
+    "position": "top",
+    "margin_ends": 0,
+    "margin_edge": 0,
+    "margin_opposite_edge": 0,
+    "radius": 0,
+    "radius_top_left": 0,
+    "radius_top_right": 0,
+    "radius_bottom_left": 0,
+    "radius_bottom_right": 0,
+    "concave_edge_corners": True,
+    "background_opacity": 0.62,
+    "compositor_blur": True,
+    "shadow": False,
+    "contact_shadow": False,
+    "capsule": False,
+    "border_width": 0.0,
+    "padding": 10,
+    "widget_spacing": 4,
+    "start": ["launcher", "workspaces", "media"],
+    "center": ["clock"],
+    "end": ["tray", "cpu", "network", "volume", "keyboard_layout"],
+}
 ANSI = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
 
@@ -25,6 +49,16 @@ def kitty_colors(theme_dir):
         return {}
     pairs = (re.match(r"^(\w+)\s+(#[0-9a-fA-F]{6})", line) for line in path.read_text().splitlines())
     return {m[1]: m[2] for m in pairs if m}
+
+
+def toml_value(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
+        return str(v)
+    if isinstance(v, list):
+        return "[" + ", ".join(toml_value(x) for x in v) + "]"
+    return json.dumps(str(v))
 
 
 def palette(theme, kitty):
@@ -86,11 +120,18 @@ def main():
 
     (CONF / "palettes").mkdir(parents=True, exist_ok=True)
     (CONF / "palettes" / f"{name}.json").write_text(json.dumps({"dark": roles, "light": roles}, indent=2))
-    (CONF / "active-theme.toml").write_text(
+    # Optional per-theme overrides in theme.json: "bar" (keys of [bar.default])
+    # and "screen_corners" (bool). config.toml must not set these keys: it
+    # wins over active-theme.toml.
+    bar = {"thickness": theme.get("height", 28), **BAR_DEFAULTS, **theme.get("bar", {})}
+    text = (
         f'[shell]\nfont_family = "{theme.get("font", "Terminess Nerd Font Propo")}"\n\n'
-        f'[theme]\nsource = "custom"\ncustom_palette = "{name}"\nmode = "{mode}"\n\n'
-        f'[bar.default]\nthickness = {theme.get("height", 28)}\n'
     )
+    corners = theme.get("screen_corners", True)
+    text += f'    [shell.screen_corners]\n    enabled = {toml_value(corners)}\n    size = 16\n\n'
+    text += f'[theme]\nsource = "custom"\ncustom_palette = "{name}"\nmode = "{mode}"\n\n'
+    text += "[bar.default]\n" + "".join(f"{k} = {toml_value(v)}\n" for k, v in bar.items())
+    (CONF / "active-theme.toml").write_text(text)
 
     if subprocess.run(["pgrep", "-x", "noctalia"], stdout=subprocess.DEVNULL).returncode == 0:
         msg("config-reload")

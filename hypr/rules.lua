@@ -26,7 +26,6 @@ hl.window_rule({
     move  = "monitor_w*0.2 36",
 })
 
-hl.window_rule({ name = "steam-to-10",   match = { class = "^steam$" }, workspace = "10 silent" })
 hl.window_rule({ name = "ffxiv-min",     match = { class = "^ffxiv_dx11.exe$" }, min_size = "1032 600" })
 
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
@@ -54,3 +53,19 @@ hl.layer_rule({
     blur_popups = true,
 })
 hl.window_rule({ name = "nightwatch-launcher", match = { class = "^steam_app_0$", title = "^(Nightwatch Co-op|Setup guide)$" }, float = true, center = true })
+
+-- Unity Editor (XWayland). Menus, dropdowns, context menus and dragged-out tabs
+-- open as their own windows titled exactly "Unity"; the editor itself is
+-- "<project> - <scene> - ... - Unity <version>". Keep the pop-ups floating
+-- exactly where Unity puts them, with no animation, border or shadow, so menus
+-- appear at once and stay attached to the cursor.
+hl.window_rule({
+    name  = "unity-popups",
+    match = { class = "^Unity$", title = "^Unity$" },
+    float = true,
+    no_anim = true,
+    no_blur = true,
+    no_shadow = true,
+    border_size = 0,
+    rounding = 0,
+})

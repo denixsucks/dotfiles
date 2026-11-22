@@ -1,0 +1,130 @@
+{
+  "font": "Inter",
+  "fontSize": 13,
+  "height": 28,
+  "radius": 10,
+  "panelRadius": 16,
+  "frame": 0,
+  "frameRadius": 16,
+  "wallpaper": "/home/denix/Pictures/HKdsJ36aoAAiop0.jpg",
+  "nvim": "catppuccin-mocha",
+  "colors": {
+    "fg": [
+      242,
+      242,
+      242,
+      1
+    ],
+    "dim": [
+      181,
+      181,
+      181,
+      1
+    ],
+    "faint": [
+      138,
+      138,
+      138,
+      1
+    ],
+    "accent": [
+      233,
+      58,
+      154,
+      1
+    ],
+    "onAccent": [
+      255,
+      255,
+      255,
+      1
+    ],
+    "shadow": [
+      0,
+      0,
+      0,
+      0.6
+    ],
+    "surface": [
+      20,
+      20,
+      22,
+      0.62
+    ],
+    "rim": [
+      255,
+      255,
+      255,
+      0.16
+    ],
+    "separator": [
+      255,
+      255,
+      255,
+      0.22
+    ],
+    "hover": [
+      255,
+      255,
+      255,
+      0.1
+    ],
+    "track": [
+      255,
+      255,
+      255,
+      0.14
+    ],
+    "pill": [
+      233,
+      58,
+      154,
+      0.22
+    ],
+    "pillBorder": [
+      233,
+      58,
+      154,
+      0.65
+    ],
+    "selected": [
+      233,
+      58,
+      154,
+      0.18
+    ]
+  },
+  "bar": {
+    "position": "top",
+    "margin_ends": 9,
+    "margin_edge": 6,
+    "margin_opposite_edge": 0,
+    "radius": 12,
+    "radius_top_left": 12,
+    "radius_top_right": 12,
+    "radius_bottom_left": 12,
+    "radius_bottom_right": 12,
+    "concave_edge_corners": false,
+    "background_opacity": 0.5,
+    "compositor_blur": true,
+    "shadow": true,
+    "border_width": 0.0,
+    "padding": 12,
+    "widget_spacing": 8,
+    "start": [
+      "launcher",
+      "workspaces"
+    ],
+    "center": [
+      "clock"
+    ],
+    "end": [
+      "media",
+      "tray",
+      "network",
+      "volume",
+      "keyboard_layout"
+    ]
+  },
+  "screen_corners": false
+}

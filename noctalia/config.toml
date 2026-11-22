@@ -5,9 +5,7 @@ telemetry_enabled = false
 setup_wizard_enabled = false
 polkit_agent = false
 
-    [shell.screen_corners]
-    enabled = true
-    size = 16
+    # [shell.screen_corners] comes from bin/noctalia-theme (active-theme.toml)
 
 [theme.templates]
 enable_builtin_templates = false
@@ -18,28 +16,7 @@ community_ids = []
 [bar]
 order = ["default"]
 
-    [bar.default]
-    position = "top"
-    margin_ends = 0
-    margin_edge = 0
-    margin_opposite_edge = 0
-    radius = 0
-    radius_top_left = 0
-    radius_top_right = 0
-    radius_bottom_left = 0
-    radius_bottom_right = 0
-    concave_edge_corners = true
-    background_opacity = 0.62
-    compositor_blur = true
-    shadow = false
-    contact_shadow = false
-    capsule = false
-    border_width = 0.0
-    padding = 10
-    widget_spacing = 4
-    start = ["launcher", "workspaces", "media"]
-    center = ["clock"]
-    end = ["tray", "cpu", "network", "volume", "keyboard_layout"]
+    # [bar.default] look and layout come from bin/noctalia-theme (active-theme.toml)
 
 [widget.launcher]
 glyph = "cat"
