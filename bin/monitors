@@ -4,11 +4,12 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "hypr" / "monitors"
-SCREEN = re.compile(r'name\s*=\s*"([^"]+)".*?position\s*=\s*"(-?\d+)x(-?\d+)".*?tags\s*=\s*(\d+)')
+SCREEN = re.compile(r'name\s*=\s*"([^"]+)".*?mode\s*=\s*"([^"]+)".*?position\s*=\s*"(-?\d+)x(-?\d+)".*?tags\s*=\s*(\d+)')
 
 
 def run(*cmd):
@@ -24,7 +25,7 @@ def screens():
     for line in (REPO / "hypr" / "screens.lua").read_text().splitlines():
         m = SCREEN.search(line)
         if m:
-            found[m[1]] = {"x": int(m[2]), "y": int(m[3]), "tags": int(m[4])}
+            found[m[1]] = {"mode": m[2], "x": int(m[3]), "y": int(m[4]), "tags": int(m[5])}
     return found
 
 
@@ -41,7 +42,7 @@ def read(defaults, monitors):
                 layout[parts[0]] = {"on": parts[1] == "1", "x": int(parts[2]), "y": int(parts[3])}
     for m in monitors:
         if m["name"] not in layout:
-            base = defaults.get(m["name"], {"x": m["x"], "y": m["y"]})
+            base = defaults.get(m["name"], m)
             layout[m["name"]] = {"on": not m.get("disabled", False), "x": base["x"], "y": base["y"]}
     return layout
 
@@ -67,17 +68,72 @@ def move_windows(old, new, tags):
                 hypr(f"hl.dispatch(hl.dsp.window.move({{ workspace = {wid - base + dest}, follow = false, window = 'address:{c['address']}' }}))")
 
 
-def apply(old, new, tags):
+def wrong(new, defaults):
+    live = {m["name"]: m for m in outputs()}
+    bad = []
+    for name, v in new.items():
+        m = live.get(name)
+        if m is None or not v["on"]:
+            continue
+        mode = defaults.get(name, {}).get("mode", "")
+        hz = float(mode.split("@")[1]) if "@" in mode else None
+        if m.get("disabled") or (hz and abs(m.get("refreshRate", 0) - hz) > 0.5) or (m["x"], m["y"]) != (v["x"], v["y"]):
+            bad.append(name)
+    return bad
+
+
+def rule(name, v, defaults):
+    mode = defaults.get(name, {}).get("mode", "preferred")
+    hypr(f'hl.monitor({{ output = "{name}", mode = "{mode}", position = "{v["x"]}x{v["y"]}", scale = 1 }})')
+
+
+def settle(new, defaults):
+    for attempt in range(4):
+        time.sleep(1.5)
+        bad = wrong(new, defaults)
+        if not bad:
+            return []
+        for name in bad:
+            if attempt < 2:
+                rule(name, new[name], defaults)
+            elif sum(v["on"] for v in new.values()) > 1:
+                hypr(f'hl.monitor({{ output = "{name}", disabled = true }})')
+                time.sleep(1.5)
+                rule(name, new[name], defaults)
+    time.sleep(1.5)
+    return wrong(new, defaults)
+
+
+def refocus(new, tag):
+    on = sorted((v["x"], v["y"], n) for n, v in new.items() if v["on"])
+    live = {m["name"]: m for m in outputs() if not m.get("disabled")}
+    focused = next((m["name"] for m in live.values() if m.get("focused")), None)
+    target = focused if focused in new and new[focused]["on"] else next((n for _, _, n in on if n in live), None)
+    if target is None:
+        return
+    m = live[target]
+    cx, cy = m["x"] + m["width"] // 2, m["y"] + m["height"] // 2
+    hypr(f"hl.dispatch(hl.dsp.focus({{ monitor = '{target}' }}))")
+    if target != focused:
+        hypr(f"hl.dispatch(hl.dsp.cursor.move({{ x = {cx}, y = {cy} }}))")
+    hypr(f"goto_tag_global({tag})")
+
+
+def apply(old, new, tags, defaults):
     if not any(v["on"] for v in new.values()):
         sys.exit("refusing to turn every monitor off")
     move_windows(old, new, tags)
     active = json.loads(run("hyprctl", "activeworkspace", "-j") or "{}").get("id", 1)
     write(new)
     run("hyprctl", "reload")
-    hypr(f"goto_tag_global({(active - 1) % 10 + 1})")
+    bad = settle(new, defaults)
+    refocus(new, (active - 1) % 10 + 1)
     on = [n for n, v in new.items() if v["on"]]
     off = [n for n, v in new.items() if not v["on"]]
-    run("notify-send", "-a", "monitors", "Monitor layout", "on: " + ", ".join(on) + (f"   off: {', '.join(off)}" if off else ""))
+    text = "on: " + ", ".join(on) + (f"   off: {', '.join(off)}" if off else "")
+    if bad:
+        text += "\nstill wrong: " + ", ".join(bad)
+    run("notify-send", "-a", "monitors", "Monitor layout", text)
 
 
 def describe(layout, monitors):
@@ -114,11 +170,11 @@ def main():
         for arg in sys.argv[2:]:
             name, on, x, y = arg.split(":")
             new[name] = {"on": on == "1", "x": int(x), "y": int(y)}
-        apply(layout, new, tags)
+        apply(layout, new, tags, defaults)
     elif cmd in ("toggle", "single", "dual") and first in layout:
         new = {name: dict(v) for name, v in layout.items()}
         new[first]["on"] = (not new[first]["on"]) if cmd == "toggle" else cmd == "dual"
-        apply(layout, new, tags)
+        apply(layout, new, tags, defaults)
     else:
         sys.exit("usage: monitors [toggle|single|dual|status|json|set NAME:ON:X:Y...]")
 

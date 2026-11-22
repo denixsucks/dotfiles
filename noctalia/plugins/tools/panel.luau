@@ -8,10 +8,6 @@ local tabs = {
 }
 local active = tabs[1]
 
-function onDropped(payload, value)
-  displays.onDropped(payload, value)
-end
-
 function onPower(value)
   zerotier.onPower(value)
 end
@@ -42,7 +38,12 @@ function render()
   }))
 end
 
-function onOpen(_context)
+function onOpen(context)
+  for _, tab in ipairs(tabs) do
+    if context == tab.id then
+      active = tab
+    end
+  end
   render()
   zerotier.open(render)
   displays.open(render)
