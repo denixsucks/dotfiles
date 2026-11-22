@@ -2,7 +2,7 @@
 return {
     active    = "rgba(e93a9acc)",
     inactive  = "rgba(ffffff14)",
-    font      = "Inter",
+    font      = "Intel One Mono",
     keep_gaps = true,
     config = {
         general = {
