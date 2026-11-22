@@ -23,9 +23,11 @@ hl.config({
     },
     input = {
         kb_layout    = "us,tr",
-        kb_options   = "grp:alt_shift_toggle",
+        kb_options   = "grp:alt_shift_toggle,numpad:mac",
+        numlock_by_default = true,
         follow_mouse = 1,
         sensitivity  = 0,
+        tablet       = { output = "HDMI-A-1" },
     },
 })
 
@@ -78,8 +80,9 @@ hl.config(merge({
     },
     decoration = {
         rounding     = 8,
-        dim_inactive = true,
-        dim_strength = 0.15,
+        dim_inactive = false,
+        dim_modal    = false,
+        dim_special  = 0,
         shadow       = { enabled = false },
         blur         = { enabled = true, size = 8, passes = 3, noise = 0.015, vibrancy = 0.3, brightness = 1.05 },
     },

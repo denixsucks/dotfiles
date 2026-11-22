@@ -126,12 +126,6 @@ end
 
 local function goto_tag(tag)
     local active = hl.get_active_monitor()
-    for _, m in ipairs(hl.get_monitors()) do
-        local target = (tagOffsets[m.name] or 0) + tag
-        if m.name ~= active.name and (not m.active_workspace or m.active_workspace.id ~= target) then
-            hl.dispatch(d.focus({ workspace = target }))
-        end
-    end
     local target = (tagOffsets[active.name] or 0) + tag
     if not active.active_workspace or active.active_workspace.id ~= target then
         hl.dispatch(d.focus({ workspace = target }))
@@ -143,7 +137,7 @@ end
 goto_tag_global = goto_tag
 
 bind(mod .. " + Return",    d.exec_cmd("kitty"))
-bind(mod .. " + W",         d.exec_cmd("firefox"))
+bind(mod .. " + W",         d.exec_cmd("firefox-developer-edition"))
 bind(mod .. " + SHIFT + W", d.exec_cmd("chromium"))
 bind(mod .. " + D",         d.exec_cmd("dolphin"))
 bind(mod .. " + N",         d.exec_cmd("kitty --class rmpc -e rmpc"))
@@ -159,6 +153,8 @@ bind(mod .. " + comma",     d.exec_cmd(noctalia .. "settings-toggle"))
 bind("ALT + Tab",           d.exec_cmd(noctalia .. "window-switcher hold"))
 bind("Print",               d.exec_cmd(noctalia .. "screenshot-region"))
 bind("SHIFT + Print",       d.exec_cmd(noctalia .. "screenshot-fullscreen"))
+bind("SHIFT + F8",          d.exec_cmd(noctalia .. "screenshot-region"))
+bind("CTRL + SHIFT + F8",   d.exec_cmd(noctalia .. "screenshot-fullscreen"))
 
 bind(mod .. " + Q",            d.window.close())
 bind(mod .. " + F",            d.window.fullscreen({ mode = "fullscreen", action = "toggle" }))

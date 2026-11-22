@@ -20,7 +20,7 @@ entry = "shortcut.luau"
 [[panel]]
 id = "panel"
 entry = "panel.luau"
-width = 580
-height = 480
+width = 640
+height = 520
 placement = "attached"
 dismiss_on_outside_click = false

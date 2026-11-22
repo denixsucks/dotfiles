@@ -3,7 +3,7 @@ Super+Return            kitty
 Super+A                 dropdown terminal
 Super+S                 dropdown rmpc (music)
 Super+N                 rmpc
-Super+W / Super+Shift+W firefox / chromium
+Super+W / Super+Shift+W firefox developer edition / chromium
 Super+D                 dolphin
 Super+R                 launcher
 Alt+Space               launcher
@@ -12,6 +12,7 @@ Super+Esc               control center
 Super+,                 Noctalia settings
 Alt+Tab                 window switcher
 Print / Shift+Print     screenshot region / full (Noctalia)
+Shift+F8 / Ctrl+Shift+F8      screenshot region / full (Noctalia)
 Alt+Z                   GPU Screen Recorder overlay
 Alt+F10                 save replay
 Alt+F6                  start / stop recording
@@ -38,10 +39,10 @@ Super+Space / +Shift    next / previous layout
 Super+Ctrl+T            back to dwindle
 Super+J                 flip split (dwindle)
 ── workspaces ───────────────────────────────
-Super+1…0               tag on both screens
+Super+1…0               workspace on this screen
 Super+Shift+1…0         send window to tag on this screen
 Super+Tab               previous workspace
-Super+scroll            next / previous tag on both screens
+Super+scroll            next / previous workspace on this screen
 ── session ──────────────────────────────────
 Super+X                 lock
 Super+Shift+Q           log out (asks)

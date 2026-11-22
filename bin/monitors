@@ -87,6 +87,8 @@ def describe(layout, monitors):
             "desc": f"{m.get('make', '')} {m.get('model', '')}".strip(),
             "w": m.get("width") or 1920,
             "h": m.get("height") or 1080,
+            "hz": m.get("refreshRate") or 60,
+            "scale": m.get("scale") or 1,
             "x": layout[m["name"]]["x"],
             "y": layout[m["name"]]["y"],
             "on": layout[m["name"]]["on"],
