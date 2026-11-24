@@ -31,6 +31,9 @@ sed -i \
     -e 's|^numlock = .*|numlock = true|' \
     "$C"
 
+echo 'kernel.printk = 3 3 3 3' > /etc/sysctl.d/20-quiet-printk.conf
+sysctl -q -p /etc/sysctl.d/20-quiet-printk.conf
+
 for unit in ly@tty4.service plasmalogin.service getty@tty2.service; do
     systemctl disable "$unit" 2>/dev/null || true
 done
