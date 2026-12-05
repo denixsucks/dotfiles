@@ -129,6 +129,10 @@ clean() {
         warn "paccache not found (pacman-contrib); skipping"
     fi
 
+    if [[ ! -e /var/lib/pacman/db.lck ]] && compgen -G '/var/cache/pacman/pkg/download-*' >/dev/null; then
+        run ${SUDO:+$SUDO} rm -rf /var/cache/pacman/pkg/download-*
+    fi
+
     say "AUR helper cache"
     if have paru; then
         confirm "paru -Sc?" && run paru -Sc --noconfirm
@@ -199,7 +203,13 @@ optimize() {
     say "Package database health"
     pacman -Dk 2>&1 | head -10
     echo "Packages with missing files (should be empty):"
-    pacman -Qk 2>/dev/null | grep -v ' 0 missing files' | head -10
+    local qk=(pacman -Qk)
+    [[ -n $SUDO ]] && sudo -n true 2>/dev/null && qk=(sudo pacman -Qk)
+    "${qk[@]}" 2>/dev/null | grep -v ' 0 missing files' | head -10
+
+    if [[ ! -d /usr/lib/modules/$(uname -r) ]]; then
+        warn "running kernel $(uname -r) is no longer installed, reboot soon"
+    fi
 
     say "Failed units"
     systemctl --failed --no-pager --plain
