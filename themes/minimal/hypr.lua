@@ -5,12 +5,12 @@ return {
     keep_gaps = true,
     config = {
         general = {
-            gaps_in     = 4,
-            gaps_out    = 9,
+            gaps_in     = 0,
+            gaps_out    = 0,
             border_size = 1,
         },
         decoration = {
-            rounding       = 12,
+            rounding       = 0,
             active_opacity   = 1.0,
             inactive_opacity = 0.96,
             shadow = { enabled = true, range = 24, render_power = 3, offset = "0 6", color = "rgba(00000055)", color_inactive = "rgba(00000030)" },

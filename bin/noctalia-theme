@@ -121,7 +121,8 @@ def main():
     (CONF / "palettes" / f"{name}.json").write_text(json.dumps({"dark": roles, "light": roles}, indent=2))
     bar = {"thickness": theme.get("height", 28), **BAR_DEFAULTS, **theme.get("bar", {})}
     text = (
-        f'[shell]\nfont_family = "{theme.get("font", "Terminess Nerd Font Propo")}"\n\n'
+        f'[shell]\nfont_family = "{theme.get("font", "Terminess Nerd Font Propo")}"\n'
+        f'corner_radius_scale = {toml_value(theme.get("corner_radius_scale", 1.0))}\n\n'
     )
     corners = theme.get("screen_corners", True)
     text += f'    [shell.screen_corners]\n    enabled = {toml_value(corners)}\n    size = 16\n\n'

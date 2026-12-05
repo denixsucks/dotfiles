@@ -2,10 +2,10 @@
   "font": "Intel One Mono",
   "fontSize": 12,
   "height": 28,
-  "radius": 10,
-  "panelRadius": 16,
+  "radius": 0,
+  "panelRadius": 0,
   "frame": 0,
-  "frameRadius": 16,
+  "frameRadius": 0,
   "wallpaper": "/home/denix/Pictures/HKdsJ36aoAAiop0.jpg",
   "nvim": "catppuccin-mocha",
   "colors": {
@@ -96,14 +96,14 @@
   },
   "bar": {
     "position": "top",
-    "margin_ends": 9,
-    "margin_edge": 6,
+    "margin_ends": 0,
+    "margin_edge": 0,
     "margin_opposite_edge": 0,
-    "radius": 12,
-    "radius_top_left": 12,
-    "radius_top_right": 12,
-    "radius_bottom_left": 12,
-    "radius_bottom_right": 12,
+    "radius": 0,
+    "radius_top_left": 0,
+    "radius_top_right": 0,
+    "radius_bottom_left": 0,
+    "radius_bottom_right": 0,
     "concave_edge_corners": false,
     "background_opacity": 0.5,
     "compositor_blur": true,
@@ -126,5 +126,6 @@
       "keyboard_layout"
     ]
   },
-  "screen_corners": false
+  "screen_corners": false,
+  "corner_radius_scale": 0
 }

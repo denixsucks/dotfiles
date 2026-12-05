@@ -15,7 +15,7 @@ window {
     background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03), rgba(20, 20, 22, 0.25));
     border: 2px;
     border-color: @accent;
-    border-radius: 10px;
+    border-radius: 0;
     padding: 12px;
 }
 
@@ -23,10 +23,10 @@ inputbar {
     children: [prompt, entry];
     spacing: 10px;
     padding: 6px 8px;
-    margin: 0 0 10px 0;
+    margin: 0;
     border: 1px;
     border-color: rgba(255, 255, 255, 0.25);
-    border-radius: 8px;
+    border-radius: 0;
     background-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -42,13 +42,13 @@ entry {
 listview {
     lines: 12;
     scrollbar: false;
-    spacing: 2px;
+    spacing: 0;
 }
 
 element {
     padding: 4px 6px;
     spacing: 8px;
-    border-radius: 4px;
+    border-radius: 0;
 }
 
 element normal.normal, element alternate.normal, element normal.active, element alternate.active {
