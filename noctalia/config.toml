@@ -6,9 +6,9 @@ setup_wizard_enabled = false
 polkit_agent = false
 
 [theme.templates]
-enable_builtin_templates = false
+enable_builtin_templates = true
 enable_community_templates = false
-builtin_ids = []
+builtin_ids = ["luciole"]
 community_ids = []
 
 [bar]
