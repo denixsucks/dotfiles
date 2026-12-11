@@ -4,7 +4,7 @@ Super+A                 dropdown terminal
 Super+S                 dropdown rmpc (music)
 Super+N                 rmpc
 Super+W / Super+Shift+W firefox developer edition / chromium
-Super+D                 luciole
+Super+D                 dolphin
 Super+R                 launcher
 Alt+Space               launcher
 Super+V                 clipboard history

@@ -139,7 +139,7 @@ goto_tag_global = goto_tag
 bind(mod .. " + Return",    d.exec_cmd("kitty"))
 bind(mod .. " + W",         d.exec_cmd("firefox-developer-edition"))
 bind(mod .. " + SHIFT + W", d.exec_cmd("chromium"))
-bind(mod .. " + D",         d.exec_cmd("luciole"))
+bind(mod .. " + D",         d.exec_cmd("dolphin"))
 bind(mod .. " + N",         d.exec_cmd("kitty --class rmpc -e rmpc"))
 bind(mod .. " + A",         dropdown("term", "scratchpad", "kitty --class scratchpad"))
 bind(mod .. " + S",         dropdown("music", "scratchpad-music", "kitty --class scratchpad-music -e rmpc"))
