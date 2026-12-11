@@ -27,7 +27,7 @@ hl.config({
         numlock_by_default = true,
         follow_mouse = 1,
         sensitivity  = 0,
-        tablet       = { output = "HDMI-A-1" },
+        tablet       = { output = "DP-2" },
     },
 })
 
